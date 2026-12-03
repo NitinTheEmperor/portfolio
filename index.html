@@ -187,6 +187,7 @@
   .hp { position: absolute; left: -9999px; }
   .form-status { margin-top: 18px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); min-height: 1em; }
   .form-status.ok { color: #9fe3b0; } .form-status.err { color: #f0a0a0; }
+  .h-captcha { margin: 4px 0 6px; }
   button.btn:disabled { opacity: .5; cursor: wait; }
   footer {
     display: flex; justify-content: space-between; padding: 40px 5vw;
@@ -456,7 +457,7 @@
 
     <form id="request-form" class="reveal">
       <!-- Web3Forms access key goes here (safe to be public) -->
-      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      <input type="hidden" name="access_key" value="621228c0-b776-4770-9d7f-0c74620a78ba">
       <input type="hidden" name="subject" value="Portfolio request">
       <input type="hidden" name="from_name" value="Portfolio website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
@@ -477,6 +478,7 @@
         </select>
       </div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Position, team, or anything I should know"></textarea></div>
+      <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
       <button class="btn" type="submit">Send Request</button>
       <div class="form-status" id="form-status" role="status"></div>
     </form>
@@ -534,6 +536,11 @@
     e.preventDefault();
     const btn = form.querySelector('button');
     const data = Object.fromEntries(new FormData(form));
+    if (!data['h-captcha-response']) {
+      status.className = 'form-status err';
+      status.textContent = 'Please complete the captcha first.';
+      return;
+    }
     data.subject = `Portfolio request: ${data.request} from ${data.name} (${data.company})`;
     btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
     try {
@@ -545,12 +552,13 @@
       const out = await res.json();
       if (!out.success) throw new Error(out.message);
       form.reset();
+      if (window.hcaptcha) hcaptcha.reset();
       status.className = 'form-status ok';
       status.textContent = 'Thanks, request received. I\'ll reply by email soon.';
     } catch (err) {
       status.className = 'form-status err';
       status.textContent = 'Something went wrong. Please try again or message me on LinkedIn.';
-    } finally { btn.disabled = false; }
+    } finally { btn.disabled = false; if (!status.classList.contains('ok') && window.hcaptcha) hcaptcha.reset(); }
   });
 
   // Lightbox: click any image to view it full size
@@ -564,5 +572,6 @@
   lb.addEventListener('click', () => lb.classList.remove('open'));
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
