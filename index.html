@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitin Rozino Arockia | Aerospace Engineering</title>
+<meta name="description" content="Aerospace Engineering student at Toronto Metropolitan University. Rocketry, CAD and robotics projects.">
+
+<!-- Link preview (LinkedIn, Discord, iMessage). Update og:url once the site is live. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nitin Rozino Arockia | Aerospace Engineering">
+<meta property="og:description" content="Rocketry, CAD and robotics projects from TMU student teams and competitions.">
+<meta property="og:image" content="images/og-card.jpg">
+<meta property="og:url" content="https://nitintheemperor.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M18 48V16h5l18 23V16h5v32h-5L23 25v23z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #f0f0f0;
+    --dim: #8a8a8a;
+    --line: rgba(255,255,255,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: "Barlow", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 5vw; transition: background .3s, padding .3s;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0));
+  }
+  nav.solid { background: rgba(0,0,0,0.92); padding: 16px 5vw; border-bottom: 1px solid var(--line); }
+  .logo { font-weight: 600; letter-spacing: 0.32em; font-size: 15px; }
+  .links { display: flex; gap: 34px; }
+  .links a {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0.7; transition: opacity .2s; position: relative;
+  }
+  .links a:hover, .links a.active { opacity: 1; }
+  .links a.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--fg);
+  }
+  .burger { display: none; background: none; border: 0; cursor: pointer; padding: 6px; }
+  .burger span { display: block; width: 24px; height: 2px; background: var(--fg); margin: 5px 0; transition: .3s; }
+
+  /* ---------- Shared ---------- */
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); margin-bottom: 18px;
+  }
+  .num { font-size: 13px; letter-spacing: 0.2em; color: var(--dim); margin-bottom: 10px; }
+  h1, h2, h3 { font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.05; }
+  h2 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 22px; }
+  p { font-size: 17px; line-height: 1.65; color: #cfcfcf; max-width: 46ch; }
+  .btn {
+    display: inline-block; margin-top: 30px; padding: 14px 34px; border: 2px solid var(--fg);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background .25s, color .25s; cursor: pointer; background: none; color: var(--fg);
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--fg); color: #000; }
+  .btn + .btn { margin-left: 14px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 5vw 12vh; overflow: hidden;
+    background: radial-gradient(ellipse at 75% 20%, rgba(255,255,255,0.07), transparent 55%), #000;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; background: url("images/hero.jpg") center 40% / cover no-repeat;
+    opacity: 0.75; transform: scale(1.05); animation: drift 18s ease-out forwards;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, #000 8%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.6));
+  }
+  .hero > *:not(.hero-bg) { position: relative; z-index: 1; }
+  @keyframes drift { to { transform: scale(1); } }
+  .hero h1 { font-size: clamp(48px, 10vw, 140px); letter-spacing: 0.02em; font-weight: 600; }
+  .hero .sub { margin-top: 26px; font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; color: #bdbdbd; }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 1;
+    width: 1px; height: 46px; background: linear-gradient(var(--fg), transparent); animation: cue 2s infinite;
+  }
+  @keyframes cue { 0%{opacity:0; transform:translate(-50%,-10px)} 50%{opacity:1} 100%{opacity:0; transform:translate(-50%,10px)} }
+
+  /* ---------- About ---------- */
+  .about {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; align-items: center;
+    padding: 16vh 5vw; border-top: 1px solid var(--line);
+  }
+  .about .media { aspect-ratio: 3 / 4; max-height: 78vh; }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .tools span {
+    border: 1px solid var(--line); padding: 8px 14px;
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #cfcfcf;
+  }
+
+  /* ---------- Project sections ---------- */
+  .project {
+    min-height: 100vh; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center;
+    gap: 6vw; padding: 14vh 5vw; border-top: 1px solid var(--line);
+  }
+  .project.flip { grid-template-columns: 1fr 1.15fr; }
+  .project.flip .media-wrap { order: 2; }
+  .media {
+    position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #0d0d0d;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+  .media:hover img { transform: scale(1.03); }
+  .media.light img { object-fit: contain; background: #fff; padding: 4%; }
+  .media.missing {
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.08), transparent 60%), #0a0a0a;
+    border: 1px solid var(--line);
+  }
+  .media.missing::after {
+    content: attr(data-title); color: rgba(255,255,255,0.08); font-size: clamp(48px, 8vw, 120px);
+    font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .media.tall { aspect-ratio: 4 / 5; }
+  .cap-line { margin-top: 10px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  .media[data-zoom] { cursor: zoom-in; }
+
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .thumbs .media { aspect-ratio: 4 / 3; }
+
+  .stat { display: flex; gap: 42px; margin-top: 30px; }
+  .stat div { border-left: 1px solid var(--line); padding-left: 16px; }
+  .stat b { display: block; font-size: 30px; font-weight: 500; }
+  .stat span { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tags span { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+  .tags span + span::before { content: "/"; margin-right: 8px; color: #444; }
+
+  /* ---------- Lists ---------- */
+  .list-section { padding: 16vh 5vw; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 1.2fr 2fr 0.8fr; gap: 4vw;
+    padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline;
+  }
+  .row h3 { font-size: 20px; }
+  .row p { font-size: 16px; max-width: none; }
+  .row .when { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); text-align: right; }
+  .badge {
+    display: inline-block; margin-left: 10px; padding: 3px 8px; border: 1px solid var(--fg);
+    font-size: 10px; letter-spacing: 0.16em; vertical-align: middle;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact { padding: 18vh 5vw 10vh; border-top: 1px solid var(--line); }
+  .contact a.big {
+    display: flex; justify-content: space-between; font-size: clamp(22px, 3.4vw, 40px); letter-spacing: 0.04em;
+    padding: 14px 0; border-bottom: 1px solid var(--line); transition: padding-left .25s;
+  }
+  .contact a.big:hover { padding-left: 14px; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; align-items: start; }
+  .contact-grid p { margin-bottom: 26px; }
+  form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .field { position: relative; margin-bottom: 26px; }
+  .field label {
+    display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+    color: var(--fg); font: inherit; font-size: 17px; padding: 8px 0 10px; outline: none; border-radius: 0;
+    transition: border-color .25s;
+  }
+  .field select { appearance: none; cursor: pointer; }
+  .field select option { background: #111; }
+  .field textarea { resize: vertical; min-height: 90px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-bottom-color: var(--fg); }
+  .hp { position: absolute; left: -9999px; }
+  .form-status { margin-top: 18px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); min-height: 1em; }
+  .form-status.ok { color: #9fe3b0; } .form-status.err { color: #f0a0a0; }
+  button.btn:disabled { opacity: .5; cursor: wait; }
+  footer {
+    display: flex; justify-content: space-between; padding: 40px 5vw;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim);
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.94);
+    display: none; align-items: center; justify-content: center; padding: 5vh 5vw; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-height: 90vh; max-width: 90vw; object-fit: contain; }
+  .lightbox .cap {
+    position: absolute; bottom: 3vh; left: 0; right: 0; text-align: center;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim);
+  }
+
+  /* ---------- Fade in ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-bg, .scroll-cue { animation: none; }
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 820px) {
+    .burger { display: block; }
+    .links {
+      position: fixed; inset: 0; flex-direction: column; justify-content: center; align-items: center; gap: 30px;
+      background: #000; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .links a { font-size: 18px; }
+    nav.menu-open .links { opacity: 1; pointer-events: auto; }
+    nav.menu-open .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.menu-open .burger span:nth-child(2) { opacity: 0; }
+    nav.menu-open .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .burger { position: relative; z-index: 2; }
+    .about, .project, .project.flip { grid-template-columns: 1fr; min-height: auto; padding: 12vh 6vw; }
+    .project.flip .media-wrap { order: 0; }
+    .row { grid-template-columns: 1fr; gap: 8px; }
+    .row .when { text-align: left; }
+    .btn + .btn { margin-left: 0; margin-top: 14px; }
+    .btn { display: block; text-align: center; }
+    .stat { gap: 24px; }
+    .contact-grid, form .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo">N. AROCKIA</a>
+  <button class="burger" aria-label="Menu" onclick="nav.classList.toggle('menu-open')"><span></span><span></span><span></span></button>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#teams">Teams</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="eyebrow">Aerospace Engineering · Toronto Metropolitan University</div>
+  <h1>Nitin Rozino<br>Arockia</h1>
+  <div class="sub">Rocketry · CAD · Robotics</div>
+  <div>
+    <a href="#projects" class="btn">View Projects</a>
+    <a href="#contact" class="btn">Request Resume</a>
+  </div>
+  <div class="scroll-cue"></div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div>
+    <div class="media" data-zoom data-cap="Team OUR GPA · MARS Winter 2025">
+      <img src="images/about.jpg" alt="Team OUR GPA at the MARS launch">
+    </div>
+    <div class="cap-line">Team OUR GPA · MARS launch day</div>
+  </div>
+  <div class="reveal">
+    <div class="eyebrow">About</div>
+    <h2>Building things<br>that fly</h2>
+    <p>Third-year Aerospace Engineering student at Toronto Metropolitan University. I design structures in CAD, draft electrical schematics, and simulate flight, across student teams in rocketry, UAVs and satellite payloads.</p>
+    <p style="margin-top:16px">I learn fast, and I like getting hands-on with real hardware.</p>
+    <div class="tools">
+      <span>Onshape</span><span>CATIA V5</span><span>OpenRocket</span><span>MATLAB</span><span>Simulink</span>
+      <span>KiCad</span><span>Arduino</span><span>C</span><span>Python</span>
+    </div>
+  </div>
+</section>
+
+<main id="projects">
+
+  <!-- ================= FORGE ================= -->
+  <section class="project">
+    <div class="media-wrap">
+      <div class="media" data-title="Forge" data-zoom>
+        <img src="images/forge.jpg" alt="Forge voice and gesture CAD tool">
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="num">01 / 04</div>
+      <div class="eyebrow">Terminal X26 Hackathon · Nov 2026</div>
+      <h2>Forge</h2>
+      <p>A CAD modeller you control hands-free with voice and hand gestures. I built the browser-based 3D viewer, linked gesture and voice input to real-time model changes, and wrote the MCP tools that send models to CAD and 3D-printing software.</p>
+      <div class="stat">
+        <div><b>2nd</b><span>of 75 teams</span></div>
+        <div><b>$3,000</b><span>prize</span></div>
+      </div>
+      <div class="tags"><span>3D viewer</span><span>MCP</span><span>Onshape</span><span>Team of 3</span></div>
+      <a href="https://github.com/abhim124/Forge" target="_blank" class="btn">View on GitHub</a>
+    </div>
+  </section>
+
+  <!-- ================= HADFIELD ================= -->
+  <section class="project flip">
+    <div class="media-wrap">
+      <div class="media" data-title="Hadfield" data-zoom>
+        <img src="images/hadfield.jpg" alt="Hadfield lunar landing site navigator">
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="num">02 / 04</div>
+      <div class="eyebrow">NASA Space Apps Toronto · Nov 2026</div>
+      <h2>Hadfield</h2>
+      <p>A lunar landing mission planner built on real NASA terrain data. I sourced the APIs, shaped the product features and delivered the final pitch.</p>
+      <div class="stat">
+        <div><b>2nd</b><span>Runner-up, Art &amp; Tech</span></div>
+      </div>
+      <div class="tags"><span>NASA data</span><span>Product</span><span>Pitch</span><span>Team of 4</span></div>
+      <a href="https://github.com/abhim124/Lunar-Landing-Site-Navigator" target="_blank" class="btn">View on GitHub</a>
+    </div>
+  </section>
+
+  <!-- ================= MARS ================= -->
+  <section class="project">
+    <div class="media-wrap">
+      <div class="media" data-title="MARS" data-zoom data-cap="OUR GPA takeoff · Winter 2025">
+        <img src="images/mars-launch.jpg" alt="OUR GPA rocket taking off" style="object-position:center 30%">
+      </div>
+      <div class="thumbs">
+        <div class="media" data-zoom data-cap="On the pad before launch"><img src="images/mars-pad.jpg" alt="Rocket on the launch pad"></div>
+        <div class="media light" data-zoom data-cap="Rocket CAD and internal cutaway in Onshape"><img src="images/mars-cad.png" alt="Rocket CAD"></div>
+        <div class="media light" data-zoom data-cap="OpenRocket stability model"><img src="images/mars-openrocket.png" alt="OpenRocket model"></div>
+        <div class="media light" data-zoom data-cap="Shortest Rocket award"><img src="images/mars-certificate.jpg" alt="Shortest Rocket certificate"></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="num">03 / 04</div>
+      <div class="eyebrow">Metropolitan Aerospace Rocket Society · Winter 2025</div>
+      <h2>MARS Rocketry</h2>
+      <p>Modelled the airframe and fin geometry in Onshape, validated stability across launch phases in OpenRocket, then fabricated and assembled the airframe to handle motor thrust and flight loads. Five-person team, OUR GPA.</p>
+      <div class="stat">
+        <div><b>2nd</b><span>highest apogee</span></div>
+        <div><b>Shortest Rocket</b><span>award</span></div>
+      </div>
+      <div class="tags"><span>Onshape</span><span>OpenRocket</span><span>Fabrication</span><span>Team of 5</span></div>
+    </div>
+  </section>
+
+  <!-- ================= MFC ================= -->
+  <section class="project flip">
+    <div class="media-wrap">
+      <div class="media" data-title="Autobot" data-zoom data-cap="Autobot on the competition floor">
+        <img src="images/mfc-action.jpg" alt="Autobot robot in action">
+      </div>
+      <div class="thumbs">
+        <div class="media light" data-zoom data-cap="Autobot CAD iteration"><img src="images/mfc-cad.png" alt="Autobot CAD"></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="num">04 / 04</div>
+      <div class="eyebrow">Met Firsts Create · Fall 2025</div>
+      <h2>Autobot</h2>
+      <p>Designed and iterated the robot in CAD, adapted the Arduino baseline code, and tested the final build for performance with Team Autobots.</p>
+      <div class="stat">
+        <div><b>4th</b><span>of 20 teams</span></div>
+      </div>
+      <div class="tags"><span>CAD</span><span>Arduino</span><span>Testing</span></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= TEAMS ================= -->
+<section class="list-section" id="teams">
+  <div class="eyebrow">Student Teams</div>
+  <h2 class="reveal">Experience</h2>
+
+  <div class="row reveal">
+    <h3>MACH Liquid Rocketry<span class="badge">Current</span></h3>
+    <p>Propulsion and structures. Working on the pressure tank, injector and torch igniter. Built an automated tank stress-check sheet for the team.</p>
+    <div class="when">2026 – Present</div>
+  </div>
+  <div class="row reveal">
+    <h3>TMU CanSat<span class="badge">Current</span></h3>
+    <p>Designed the payload CAD and internal structures in Onshape to a 500 g mass limit and 3D-printed prototypes to check fit. Co-authored the PDR: 89%, 3rd of 15 teams. Competing again in 2026–27.</p>
+    <div class="when">2026 – Present</div>
+  </div>
+  <div class="row reveal">
+    <h3>SkyDrone UAV</h3>
+    <p>Electrical sub-team. Drafted KiCad interconnect schematics linking the flight controller, Raspberry Pi, LiDAR and camera, and documented power routing for the custom PCB.</p>
+    <div class="when">2025 – 2026</div>
+  </div>
+  <div class="row reveal">
+    <h3>RC3 Aircraft Design</h3>
+    <p>Reconnaissance sub-team. Electronic component schematics for the avionics PDR.</p>
+    <div class="when">Past</div>
+  </div>
+</section>
+
+<!-- ================= OTHER PROJECTS ================= -->
+<section class="list-section">
+  <div class="eyebrow">Coursework</div>
+  <h2 class="reveal">Design Projects</h2>
+
+  <div class="row reveal">
+    <h3>Retractable Step Ladder</h3>
+    <p>Lightweight retractable ladder concept modelled in CATIA, focused on structural efficiency and usability.</p>
+    <div class="when">2025</div>
+  </div>
+  <div class="row reveal">
+    <h3>Accessibility Ramp</h3>
+    <p>Reverse-engineered and redesigned an automated accessibility ramp system in CATIA as a team.</p>
+    <div class="when">2024</div>
+  </div>
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section class="list-section" id="awards">
+  <div class="eyebrow">Recognition</div>
+  <h2 class="reveal">Awards</h2>
+
+  <div class="row reveal">
+    <h3>2nd Place · $3,000</h3>
+    <p>Terminal X26 Hackathon, for Forge.</p>
+    <div class="when">Nov 2026</div>
+  </div>
+  <div class="row reveal">
+    <h3>2nd Runner-Up</h3>
+    <p>NASA Space Apps Toronto, Art &amp; Technology category, for Hadfield.</p>
+    <div class="when">Nov 2026</div>
+  </div>
+  <div class="row reveal">
+    <h3>Shortest Rocket</h3>
+    <p>Metropolitan Aerospace Rocket Society, Winter 2025 competition.</p>
+    <div class="when">Mar 2025</div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="eyebrow">Open to aerospace &amp; mechanical internships</div>
+      <h2 class="reveal">Get in touch</h2>
+      <p>Want my resume or to talk about a role? Tell me who you are and I'll get back to you by email.</p>
+      <a class="big" href="https://www.linkedin.com/in/nitin-arockia" target="_blank"><span>LinkedIn</span><span>↗</span></a>
+      <a class="big" href="https://github.com/NitinTheEmperor" target="_blank"><span>GitHub</span><span>↗</span></a>
+    </div>
+
+    <form id="request-form" class="reveal">
+      <!-- Web3Forms access key goes here (safe to be public) -->
+      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      <input type="hidden" name="subject" value="Portfolio request">
+      <input type="hidden" name="from_name" value="Portfolio website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+
+      <div class="two">
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="f-company">Company / Organization *</label><input id="f-company" name="company" required autocomplete="organization"></div>
+        <div class="field"><label for="f-role">Your Role *</label><input id="f-role" name="role" required placeholder="e.g. Recruiter, Engineer" autocomplete="organization-title"></div>
+      </div>
+      <div class="field">
+        <label for="f-type">I'd like *</label>
+        <select id="f-type" name="request" required>
+          <option value="Resume">Your resume</option>
+          <option value="Interview / chat">To set up an interview or chat</option>
+          <option value="Project question">To ask about a project</option>
+          <option value="Other">Something else</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Position, team, or anything I should know"></textarea></div>
+      <button class="btn" type="submit">Send Request</button>
+      <div class="form-status" id="form-status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Nitin Rozino Arockia</span>
+  <span>Toronto, Canada</span>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""><div class="cap"></div></div>
+
+<script>
+  const nav = document.getElementById('nav');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Solid nav after scrolling past the hero
+  const onScroll = () => nav.classList.toggle('solid', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Close mobile menu after tapping a link
+  document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('menu-open')));
+
+  // Highlight the nav link for the section on screen
+  const sections = ['about','projects','teams','awards','contact'].map(id => document.getElementById(id));
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) document.querySelectorAll('.links a').forEach(a =>
+      a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => s && spy.observe(s));
+
+  // Fade sections in on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Missing image: hide the empty tile (thumbs) or show its filename (main images)
+  document.querySelectorAll('.media img').forEach(img => {
+    const mark = () => {
+      const box = img.parentElement;
+      img.remove();
+      if (box.closest('.thumbs')) box.style.display = 'none';
+      else box.classList.add('missing');
+    };
+    img.addEventListener('error', mark);
+    if (img.complete && img.naturalWidth === 0) mark();
+  });
+
+  // Request form -> Web3Forms -> email
+  const form = document.getElementById('request-form');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    const data = Object.fromEntries(new FormData(form));
+    data.subject = `Portfolio request: ${data.request} from ${data.name} (${data.company})`;
+    btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const out = await res.json();
+      if (!out.success) throw new Error(out.message);
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = 'Thanks, request received. I\'ll reply by email soon.';
+    } catch (err) {
+      status.className = 'form-status err';
+      status.textContent = 'Something went wrong. Please try again or message me on LinkedIn.';
+    } finally { btn.disabled = false; }
+  });
+
+  // Lightbox: click any image to view it full size
+  const lb = document.getElementById('lb');
+  document.querySelectorAll('.media[data-zoom]').forEach(m => m.addEventListener('click', () => {
+    const img = m.querySelector('img'); if (!img) return;
+    lb.querySelector('img').src = img.src;
+    lb.querySelector('.cap').textContent = m.dataset.cap || img.alt;
+    lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

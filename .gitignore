@@ -1,0 +1,18 @@
+# Secrets and local config — never commit these
+.env
+.env.*
+*.key
+*.pem
+
+# Vercel local settings
+.vercel
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Personal files that shouldn't go public
+*resume*.pdf
+*Resume*.pdf
