@@ -56,7 +56,7 @@ header.bar { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4vw; padding: 15vh var(--pad) 17vh; } .about p { font-size: clamp(22px, 2.35vw, 36px); line-height: 1.24; font-weight: 500; letter-spacing: -.02em; max-width: 27em; text-wrap: pretty; }
 .about figure { margin-top: 28px; width: min(100%, 340px); } .about figure img { width: 100%; border-radius: var(--round); }
-.about p + p { margin-top: .7em; } .tools { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; margin-top: 48px; border-top: 1px solid var(--ink); } .tools div { padding: 14px 0 12px; border-bottom: 1px solid var(--line); } .tools b { display: block; font-weight: 650; } .tools span { color: var(--muted); }
+.about p + p { margin-top: .7em; } .about p a { border-bottom: 3px solid var(--flame); transition: color .2s; } .about p a:hover { color: var(--flame); } .tools { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; margin-top: 48px; border-top: 1px solid var(--ink); } .tools div { padding: 14px 0 12px; border-bottom: 1px solid var(--line); } .tools b { display: block; font-weight: 650; } .tools span { color: var(--muted); }
 
 /* ---------- Folders ---------- */
 .folders { padding: 12vh var(--pad) 15vh; overflow: clip; } .folders h2 { font-size: clamp(64px, 8.4vw, 140px); }
