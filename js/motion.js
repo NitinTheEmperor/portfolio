@@ -3,30 +3,10 @@
 const { animate, createTimeline, stagger } = window.anime;
 
 const $ = (id) => document.getElementById(id);
-const css = getComputedStyle(document.documentElement);
-const PAPER = css.getPropertyValue('--paper').trim();
 const root = document.documentElement; let still = root.classList.contains('still');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const part = (p, a, b) => clamp((p - a) / (b - a));
-const noise = (i) => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
 const loaded = (img) => (img.complete && img.naturalWidth ? Promise.resolve(img) : new Promise((ok, no) => { img.onload = () => ok(img); img.onerror = no; }));
 
-function fit(canvas) { // match the canvas to its box; true when it changed
-  const d = Math.min(devicePixelRatio, 2), w = Math.round(canvas.clientWidth * d), h = Math.round(canvas.clientHeight * d);
-  if (canvas.width === w && canvas.height === h) return false;
-  canvas.width = w; canvas.height = h; return true;
-}
-// Runs draw(progress, entering) with a little inertia while a pinned section is on screen
-function pinned(section, draw) {
-  let on = false, p = null, e = 0;
-  const frame = () => {
-    if (!on) return;
-    const r = section.getBoundingClientRect(), to = clamp(-r.top / (r.height - innerHeight)), enter = clamp(1 - r.top / innerHeight);
-    p = p === null ? to : Math.abs(to - p) < .0004 ? to : p + (to - p) * .16; e = enter;
-    draw(p, e); requestAnimationFrame(frame);
-  };
-  new IntersectionObserver(([x]) => { const was = on; on = x.isIntersecting; if (!on) p = null; if (on && !was) requestAnimationFrame(frame); }).observe(section);
-}
 
 /* ---------- Opening: everything bursts out of one small photo ---------- */
 async function opening() {
@@ -91,58 +71,21 @@ async function opening() {
     .add(rest, { size: [0, 1], out: [0, 1], duration: 1250, delay: stagger(38) }, 930);
 }
 
-/* ---------- Film: drawing, model and rocket line up as the sentence changes ---------- */
+/* ---------- Story: each line brings in its rocket, about two seconds in all ---------- */
 function film() {
   if (still) return;
-  const section = $('film'), says = [...section.querySelectorAll('.says p')].map((p) => {
-    const caret = Object.assign(document.createElement('i'), { className: 'caret' }), label = p.textContent;
-    p.setAttribute('aria-label', label);
-    p.replaceChildren(...label.split(' ').flatMap((w) => [Object.assign(document.createElement('span'), { textContent: w }), ' '])); p.lastElementChild.append(caret);
-    return { p, words: [...p.children] };
-  });
-  const el = (q) => section.querySelector(q);
-  const cast = [ // which scene each one joins in, and where it comes from
-    { el: el('.f1'), at: 0, from: { translateY: '70vh', rotate: -9 } },
-    { el: el('.f2'), at: 1, from: { translateY: '90vh', rotate: 14 } },
-    { el: el('.f3'), at: 1, from: { translateY: '90vh', rotate: -14 }, wait: 220 },
-    { el: el('.team'), at: 2, from: { translateX: '70vw', rotate: 12 } },
-    { el: el('.f4'), at: 2, from: { translateY: '-110vh', rotate: 8 }, wait: 260 },
-  ];
-  const zero = { translateX: '0vw', translateY: '0vh', rotate: 0 };
-  const move = (c, on, ms) => { c.on = on; animate(c.el, { ...Object.fromEntries(Object.keys(c.from).map((k) => [k, on ? zero[k] : c.from[k]])), duration: ms, delay: on && ms > 1 ? c.wait || 0 : 0, ease: on ? 'outExpo' : 'inQuad' }); };
-  cast.forEach((c) => move(c, false, 1));
-  let now = -1;
-  const show = (i) => {
-    if (i === now) return; now = i;
-    cast.forEach((c) => { if ((i >= c.at) !== c.on) move(c, i >= c.at, i >= c.at ? 1100 : 380); });
-    says.forEach((s, k) => s.p.classList.toggle('on', k === i));
-    if (i >= 0) animate(says[i].words, { opacity: [0, 1], translateY: ['.35em', '0em'], duration: 420, delay: stagger(110, { start: 120 }), ease: 'outQuad' });
-  };
-  pinned(section, (p, e) => show(e < .5 ? -1 : Math.min(2, Math.floor(p * 3))));
-}
-
-/* ---------- Wall of words, then the launch photo breaks through in blocks ---------- */
-function wall() {
-  const section = $('wall'), canvas = $('burst'), g = canvas.getContext('2d'), word = $('word'), img = section.querySelector('img');
-  if (still) return;
-  const vocab = 'airframe fins nozzle injector igniter payload rocket drone lidar schematic stability thrust apogee moon crater lander robot chassis motor tank launch flight sensor gimbal'.split(' ');
-  const rows = Array.from({ length: Math.ceil(innerHeight / (Math.max(innerWidth * .051, 44) * 1.17)) + 1 }, (_, r) => { const el = document.createElement('div'), n = vocab.length; el.textContent = Array.from({ length: innerWidth < 700 ? 13 : 16 }, (_, i) => vocab[(i * 7 + r * 5) % n]).join(' '); $('rows').append(el); return el; });
-  const say = ['3', '2', '1', 'launched.'], tags = [...section.querySelectorAll('.tags span')], cap = section.querySelector('figcaption'); let now = 0, last = -1;
-  pinned(section, (p, enter) => {
-    rows.forEach((el, i) => { el.style.transform = `translate3d(${(i % 2 ? -34 : -8) + (i % 2 ? 1 : -1) * (p * 22 + enter * 5)}vw,0,0)`; });
-    const k = Math.min(3, Math.floor(p / .15));
-    if (k !== now) { now = k; word.textContent = say[k]; animate(word, { opacity: [0, 1], scale: [1.5, 1], duration: 420, ease: 'outExpo' }); }
-    const t = part(p, .58, .88); cap.style.opacity = part(t, .8, 1);
-    tags.forEach((el, i) => { const up = p > .87 + i * .04; if (up !== el.up) { animate(el, { scale: up ? [0, 1] : 0, duration: el.up === undefined ? 1 : 520, ease: up ? 'outBack' : 'outQuad' }); el.up = up; } });
-    if (!fit(canvas) && t === last) return; last = t;
-    const W = canvas.width, H = canvas.height; g.clearRect(0, 0, W, H);
-    if (!t || !img.naturalWidth) return;
-    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), ox = (W - img.naturalWidth * s) / 2, oy = (H - img.naturalHeight * s) * .3;
-    const c = Math.ceil(Math.max(W, H) / 34), cols = Math.ceil(W / c), nr = Math.ceil(H / c);
-    if (t < 1) { g.beginPath(); for (let y = 0; y < nr; y++) for (let x = 0; x < cols; x++) { // spreads out from the word
-      const d = Math.hypot((x + .5) / cols - .5, ((y + .5) / nr - .5) * H / W) * 1.25; if (d * .72 + noise(y * 97 + x) * .28 < t * 1.06) g.rect(x * c, y * c, c + .6, c + .6); } g.save(); g.clip(); }
-    g.drawImage(img, ox, oy, img.naturalWidth * s, img.naturalHeight * s); if (t < 1) g.restore();
-  });
+  const section = $('film'), lines = [...section.querySelectorAll('.says span')], [drawing, model, real] = ['.f1', '.f2', '.f3'].map((q) => section.querySelector(q));
+  if (section.getBoundingClientRect().bottom < 0) return;
+  [...lines, drawing, model, real].forEach((el) => { el.style.opacity = 0; });
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    const tl = createTimeline({ defaults: { ease: 'outExpo', duration: 900 } });
+    lines.forEach((l, i) => tl.add(l, { opacity: [0, 1], translateY: [26, 0], duration: 600 }, i * 520));
+    tl.add(drawing, { opacity: { to: [0, 1], duration: 150 }, translateY: ['60vh', '0vh'], rotate: [-8, 0] }, 60)
+      .add(model, { opacity: { to: [0, 1], duration: 150 }, translateY: ['60vh', '0vh'], rotate: [8, 0] }, 580)
+      .add(real, { opacity: { to: [0, 1], duration: 150 }, translateY: ['-110vh', '0vh'], rotate: [5, 0], duration: 1100 }, 1100);
+  }, { threshold: .4 });
+  io.observe(section);
 }
 
 /* ---------- Folders: open, then go to the project ---------- */
@@ -155,18 +98,6 @@ function folders() {
   }));
 }
 
-/* ---------- Project pictures clear in blocks the first time you reach them ---------- */
-function reveal() {
-  if (still) return;
-  const io = new IntersectionObserver((es) => es.forEach(async (e) => {
-    if (!e.isIntersecting) return; io.unobserve(e.target);
-    const f = e.target, c = f.querySelector('canvas'); try { const i = f.querySelector('img'); if (i) await loaded(i); } catch { /* show whatever is there */ }
-    const g = c.getContext('2d'), w = c.width, h = c.height, b = Math.max(10, Math.round(w / 22)), s = { t: 0 };
-    animate(s, { t: 1, duration: 1000, ease: 'inOutQuad', onUpdate: () => { g.clearRect(0, 0, w, h); g.fillStyle = PAPER; for (let y = 0; y * b < h; y++) for (let x = 0; x * b < w; x++) if ((y * b / h) * .65 + noise(y * 71 + x) * .35 > s.t * 1.02) g.fillRect(x * b, y * b, b + .5, b + .5); }, onComplete: () => c.remove() });
-  }), { threshold: .12 });
-  document.querySelectorAll('.visuals figure').forEach((f) => { const r = f.getBoundingClientRect(); if (r.bottom < 0) return; const c = document.createElement('canvas'); c.width = f.clientWidth; c.height = f.clientHeight; const g = c.getContext('2d'); g.fillStyle = PAPER; g.fillRect(0, 0, c.width, c.height); f.append(c); io.observe(f); });
-}
-
 /* ---------- Text: headings rise, sentences ink in, lists follow ---------- */
 function text() {
   if (still) return;
@@ -175,13 +106,13 @@ function text() {
   const ink = () => { const r = about.getBoundingClientRect(), t = clamp((innerHeight * .92 - r.top) / (innerHeight * .5)); words.forEach((w, i) => { w.style.opacity = .16 + .84 * clamp(t * (words.length + 6) - i, 0, 1); }); };
   addEventListener('scroll', ink, { passive: true }); addEventListener('resize', ink); ink();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); animate(e.target.kids, { opacity: [0, 1], translateY: [34, 0], duration: 800, delay: stagger(75), ease: 'outExpo' }); }), { threshold: .15 });
-  document.querySelectorAll('.tools, .project .text, .log, .contact-grid > div').forEach((el) => {
+  document.querySelectorAll('.tools, .project .text, .pics, .log, .contact-grid > div').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
-    el.kids = [...el.children].flatMap((k) => (k.matches('.block') ? [...k.querySelectorAll('h3, li, p')] : k)); el.kids.forEach((k) => { k.style.opacity = 0; }); io.observe(el);
+    el.kids = [...el.children]; el.kids.forEach((k) => { k.style.opacity = 0; }); io.observe(el);
   });
 }
 
-const start = () => [opening, film, wall, reveal, text].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
+const start = () => [opening, film, text].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
 folders();
 start();
 // Devices set to reduce motion get a calm page and a button to play it anyway

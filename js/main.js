@@ -11,7 +11,6 @@
 
   // Certifications
   const certs = window.CERTIFICATIONS || [];
-  document.getElementById('certNote').textContent = certs.length ? 'Proof on request' : '';
   if (!certs.length) document.getElementById('certRows').innerHTML = '<div class="item"><h4>Soon to be added</h4></div>';
   certs.forEach(c => {
     const row = document.createElement('div'), h = document.createElement('h4'), p = document.createElement('p'), b = document.createElement('button');

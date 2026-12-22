@@ -56,40 +56,23 @@
     <div class="intro">
       <h1><span><b>Nitin</b></span> <span><b>Rozino</b></span> <span><b>Arockia</b></span></h1>
       <p class="big" id="lead">Aerospace engineering student at Toronto Metropolitan University. I design rocket and satellite hardware in CAD, draft the electrical schematics, and simulate flight. Then I build&nbsp;it.</p>
-      <div class="meta mono"><span>3rd year B.Eng</span><span>Toronto, ON</span><span>Open to internships</span></div>
+      <div class="meta"><span>3rd year B.Eng</span><span>Toronto, ON</span><span>Open to internships</span></div>
     </div>
   </section>
 
-  <!-- ================= FILM: drawing, model, rocket, lined up one after another ================= -->
-  <section class="film" id="film" aria-label="How OUR GPA was made">
-    <div class="pin">
-      <div class="says"><p>It started as a drawing, an idea.</p><p>Then it was a model.</p><p>Then it was built.</p></div>
-      <img loading="lazy" class="hill" src="images/hill.webp" width="1200" height="517" alt="">
-      <figure class="team"><img loading="lazy" src="images/scrap-team.webp" width="780" height="910" alt="The five-person OUR GPA team"></figure>
-      <div class="line">
-        <figure class="f1"><figcaption>the drawing</figcaption><img loading="lazy" src="images/fig-drawing.webp" width="163" height="1000" alt="OpenRocket drawing of the rocket"></figure>
-        <figure class="f2"><figcaption>the model</figcaption><img loading="lazy" src="images/fig-model.webp" width="239" height="900" alt="CAD model of the rocket"></figure>
-        <figure class="f3"><figcaption>the inside</figcaption><img loading="lazy" src="images/fig-inside.webp" width="307" height="900" alt="Cutaway of the model"></figure>
-        <figure class="f4"><figcaption>the real one</figcaption><img loading="lazy" src="images/fig-real.webp" width="234" height="900" alt="The finished rocket"></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= WALL: the countdown, then the launch photo breaks through ================= -->
-  <section class="wall" id="wall" aria-label="Launch day">
-    <div class="pin">
-      <figure><img src="images/web-hero.webp" width="1920" height="1079" loading="lazy" alt="The OUR GPA rocket climbing into a blue sky on a trail of smoke"><figcaption class="mono">OUR GPA, launch day</figcaption></figure>
-      <div class="rows" id="rows" aria-hidden="true"></div>
-      <strong class="word" id="word" aria-hidden="true">3</strong>
-      <canvas id="burst" aria-hidden="true"></canvas>
-      <div class="tags"><span>2nd highest apogee</span><span>Shortest Rocket award</span></div>
-    </div>
+  <!-- ================= STORY: one screen that plays once when you reach it ================= -->
+  <section class="film" id="film">
+    <p class="says"><span>It started as a drawing.</span> <span>Then a model.</span> <span>Then we built it and launched it.</span></p>
+    <img class="hill" loading="lazy" src="images/hill.webp" width="1200" height="517" alt="The launch-day crowd on a grassy hill">
+    <img class="f1" loading="lazy" src="images/fig-drawing.webp" width="163" height="1000" alt="OpenRocket drawing of the rocket">
+    <img class="f2" loading="lazy" src="images/fig-model.webp" width="239" height="900" alt="CAD model of the rocket">
+    <img class="f3" loading="lazy" src="images/fig-real.webp" width="234" height="900" alt="The finished OUR GPA rocket">
   </section>
 
   <!-- ================= ABOUT ================= -->
   <section class="about" id="about">
-    <div class="mono" style="color:var(--muted)">About</div>
-    <div >
+    <h2>About</h2>
+    <div>
       <p>I learn fast, and I like getting hands-on with real hardware. Right now I'm on propulsion and structures at MACH Liquid Rocketry, working on the pressure tank, injector and torch igniter.</p>
       <div class="tools">
         <div><b>CAD</b><span>Onshape, CATIA V5</span></div>
@@ -113,131 +96,89 @@
     </div>
   </section>
 
-  <!-- 01 MARS -->
   <article id="our-gpa" class="project">
-    <div class="visuals">
-      <figure class="tallmain" data-full="images/mars-launch.jpg"><img src="images/web-mars-launch.webp" width="1000" height="1499" alt="OUR GPA rocket launch"><figcaption>Liftoff</figcaption></figure>
-      <figure class="light" data-full="images/mars-cad.png"><img src="images/web-mars-cad.webp" width="900" height="568" alt="Rocket CAD and cutaway"><figcaption>Onshape assembly</figcaption></figure>
-      <figure class="light" data-full="images/mars-section.png"><img src="images/web-mars-section.webp" width="555" height="238" alt="Cutaway of the rocket showing the electronics, airframe and motor mount"><figcaption>Section view</figcaption></figure>
-      <figure class="light wide" data-full="images/mars-cad-side.png"><img src="images/web-mars-cad-side.webp" width="1100" height="261" alt="OpenRocket side view with centre of gravity and centre of pressure"><figcaption>OpenRocket model</figcaption></figure>
-    </div>
-    <div class="text">
-      <div class="top mono"><span>01 / Rocketry</span><span>Jan – Mar 2025</span></div>
-      <h2>OUR GPA<br>Model Rocket</h2>
-      <p class="summary">A competition model rocket taken from CAD to launch with a five-person team at the Metropolitan Aerospace Rocket Society's Winter 2025 competition.</p>
-      <div class="facts mono">
-        <div><span>Role</span><b>Design &amp; build</b></div>
-        <div><span>Team</span><b>5 people</b></div>
-        <div><span>Tools</span><b>Onshape, OpenRocket</b></div>
+    <span class="tab">Rocketry, early 2025</span>
+    <h2>OUR GPA</h2>
+    <div class="body">
+      <div class="text">
+        <p class="summary">A model rocket that five of us took from CAD to launch for the Metropolitan Aerospace Rocket Society's Winter 2025 competition.</p>
+        <p>I modelled the airframe and fins in Onshape, then ran it through OpenRocket to check it stayed stable at every phase of flight before we committed to the design.</p>
+        <p>After that we built the airframe to take the motor's thrust and the loads of flight, and launched it together on competition day.</p>
+        <p class="won">2nd highest apogee, and the Shortest Rocket award.</p>
       </div>
-      <div class="block">
-        <h3 class="mono">What I did</h3>
-        <ol>
-          <li>Modelled the airframe and fin geometry in Onshape.</li>
-          <li>Ran OpenRocket simulations to check stability across launch phases before committing to a design.</li>
-          <li>Fabricated and assembled the airframe to handle motor thrust and flight loads.</li>
-          <li>Launched with the team on competition day.</li>
-        </ol>
+      <div class="pics">
+        <figure class="wide" data-full="images/hero.jpg"><img loading="lazy" src="images/web-hero.webp" width="1920" height="1079" alt="OUR GPA climbing into a blue sky on a trail of smoke"><figcaption>Launch day</figcaption></figure>
+        <figure data-full="images/about.jpg"><img loading="lazy" src="images/web-team.webp" width="900" height="675" alt="The five-person OUR GPA team holding the rocket"><figcaption>The team</figcaption></figure>
+        <figure class="paper" data-full="images/mars-cad.png"><img loading="lazy" src="images/web-mars-cad.webp" width="900" height="568" alt="CAD of the rocket with a cutaway view"><figcaption>The Onshape model</figcaption></figure>
+        <figure class="paper wide" data-full="images/mars-cad-side.png"><img loading="lazy" src="images/web-mars-cad-side.webp" width="1100" height="261" alt="OpenRocket side view with centre of gravity and centre of pressure"><figcaption>The OpenRocket simulation</figcaption></figure>
       </div>
-      <div class="outcome"><span>2nd highest apogee</span><span>Shortest Rocket award</span></div>
     </div>
   </article>
 
-  <!-- 02 FORGE (when you have a picture, swap the "soon" figure for: <figure class="main" data-full="images/forge.jpg"><img src="images/forge.jpg" alt="..."></figure>) -->
-  <article id="forge" class="project flip">
-    <div class="visuals">
-      <figure class="main soon"><div><b>Coming soon</b><span>Pictures to be added</span></div></figure>
-    </div>
-    <div class="text">
-      <div class="top mono"><span>02 / Software + CAD</span><span>Nov 2026</span></div>
-      <h2>Forge</h2>
-      <p class="summary">A CAD modeller you control hands-free. Describe a part out loud, then resize and rotate it with hand gestures, and send it straight to CAD or a 3D printer.</p>
-      <div class="facts mono">
-        <div><span>Role</span><b>3D viewer + tools</b></div>
-        <div><span>Team</span><b>3 people</b></div>
-        <div><span>Build time</span><b>6 hours</b></div>
+  <!-- FORGE: when you have a picture, swap the "soon" box for: <figure class="wide" data-full="images/forge.jpg"><img src="images/forge.jpg" alt="..."><figcaption>...</figcaption></figure> -->
+  <article id="forge" class="project">
+    <span class="tab">Software and CAD, November 2026</span>
+    <h2>Forge</h2>
+    <div class="body">
+      <div class="text">
+        <p class="summary">A CAD modeller you use without touching anything. Say what part you want, resize and turn it with your hands, then send it to CAD or a 3D printer.</p>
+        <p>Three of us built it in six hours. I made the 3D viewer that runs in the browser, and connected hand gestures and voice so the model changes as you move and talk.</p>
+        <p>I also wrote the MCP tools that send the finished part to Onshape as editable CAD, or on to 3D-printing software.</p>
+        <p class="won">2nd of 75 teams, with a $3,000 prize.</p>
+        <a class="more" href="https://github.com/abhim124/Forge" target="_blank" rel="noopener">See the code on GitHub</a>
       </div>
-      <div class="block">
-        <h3 class="mono">What I did</h3>
-        <ol>
-          <li>Built the browser-based 3D viewer that renders and updates the model.</li>
-          <li>Linked gesture and voice input to real-time changes in the model.</li>
-          <li>Wrote the MCP tools that send finished models to Onshape as editable CAD and to 3D-printing software.</li>
-        </ol>
+      <div class="pics">
+        <div class="soon wide"><b>Coming soon</b><span>Pictures to be added</span></div>
       </div>
-      <div class="outcome"><span>2nd of 75 teams</span><span>$3,000 prize</span><a href="https://github.com/abhim124/Forge" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </article>
 
-  <!-- 03 HADFIELD (picture: same, with images/hadfield.jpg) -->
+  <!-- HADFIELD: same as Forge, with images/hadfield.jpg -->
   <article id="hadfield" class="project">
-    <div class="visuals">
-      <figure class="main soon"><div><b>Coming soon</b><span>Pictures to be added</span></div></figure>
-    </div>
-    <div class="text">
-      <div class="top mono"><span>03 / Mission planning</span><span>Nov 2026</span></div>
-      <h2>Hadfield</h2>
-      <p class="summary">A lunar landing mission planner built on real NASA terrain data, for NASA's Lunar Landing Site Navigator challenge at Space Apps Toronto.</p>
-      <div class="facts mono">
-        <div><span>Role</span><b>Research + pitch</b></div>
-        <div><span>Team</span><b>Apollo 416 (4)</b></div>
-        <div><span>Data</span><b>NASA terrain</b></div>
+    <span class="tab">Mission planning, November 2026</span>
+    <h2>Hadfield</h2>
+    <div class="body">
+      <div class="text">
+        <p class="summary">A planner for landing on the Moon, built on real NASA terrain data for the Lunar Landing Site Navigator challenge at Space Apps Toronto.</p>
+        <p>At the Moon's south pole the Sun barely clears the horizon, so one crater rim can cut off a lander's power and its link to Earth. Hadfield lets you compare landing sites on a 3D Moon and see where the Sun and Earth sit in the sky.</p>
+        <p>On our team of four, I found the data and APIs it runs on, helped shape the features, and gave the final pitch to the judges.</p>
+        <p class="won">2nd Runner-Up, Art &amp; Technology.</p>
+        <a class="more" href="https://github.com/abhim124/Lunar-Landing-Site-Navigator" target="_blank" rel="noopener">See the code on GitHub</a>
       </div>
-      <div class="block">
-        <h3 class="mono">The problem</h3>
-        <p>At the Moon's south pole the Sun sits just above the horizon, so a single crater rim can cut off a lander's power and its link to Earth. Hadfield lets planners compare landing sites on an interactive 3D Moon and see where the Sun and Earth sit above the horizon.</p>
+      <div class="pics">
+        <div class="soon wide"><b>Coming soon</b><span>Pictures to be added</span></div>
       </div>
-      <div class="block">
-        <h3 class="mono">What I did</h3>
-        <ol>
-          <li>Found and sourced the APIs and data the build runs on.</li>
-          <li>Brainstormed and shaped the product features with the team.</li>
-          <li>Created and delivered the final pitch to the judges.</li>
-        </ol>
-      </div>
-      <div class="outcome"><span>2nd Runner-Up, Art &amp; Technology</span><a href="https://github.com/abhim124/Lunar-Landing-Site-Navigator" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
   </article>
 
-  <!-- 04 AUTOBOT -->
-  <article id="autobot" class="project flip">
-    <div class="visuals">
-      <figure class="tallmain" data-full="images/mfc-action.jpg"><img src="images/web-mfc-action.webp" width="533" height="799" alt="Autobot on the competition floor" style="object-position:50% 70%"><figcaption>Competition floor</figcaption></figure>
-      <figure class="light" style="grid-column:1/-1;aspect-ratio:16/8" data-full="images/mfc-cad.png"><img src="images/web-mfc-cad.webp" width="900" height="517" alt="Autobot CAD"><figcaption>CAD iteration</figcaption></figure>
-    </div>
-    <div class="text">
-      <div class="top mono"><span>04 / Robotics</span><span>Sep – Dec 2025</span></div>
-      <h2>Autobot</h2>
-      <p class="summary">A competition robot designed, iterated and tested by Team Autobots for Met Firsts Create.</p>
-      <div class="facts mono">
-        <div><span>Role</span><b>CAD + testing</b></div>
-        <div><span>Team</span><b>Autobots</b></div>
-        <div><span>Tools</span><b>CAD, Arduino</b></div>
+  <article id="autobot" class="project">
+    <span class="tab">Robotics, fall 2025</span>
+    <h2>Autobot</h2>
+    <div class="body">
+      <div class="text">
+        <p class="summary">A competition robot our team designed, reworked and tested for Met Firsts Create.</p>
+        <p>I did the CAD and iterated on the mechanical layout. I also adapted the Arduino starter code to our design, working with the circuit we were given.</p>
+        <p>Then I tested the finished robot and troubleshot it.</p>
+        <p class="won">4th of 20 teams.</p>
       </div>
-      <div class="block">
-        <h3 class="mono">What I did</h3>
-        <ol>
-          <li>Did the CAD design and iterated on the mechanical layout.</li>
-          <li>Adapted the provided Arduino baseline code for our design.</li>
-          <li>Worked with the pre-attached circuit.</li>
-          <li>Tested the final build for performance and troubleshooting.</li>
-        </ol>
+      <div class="pics">
+        <figure data-full="images/mfc-action.jpg"><img loading="lazy" src="images/scrap-robot.webp" width="660" height="520" alt="Autobot on the competition floor"><figcaption>On the competition floor</figcaption></figure>
+        <figure class="paper" data-full="images/mfc-cad.png"><img loading="lazy" src="images/web-mfc-cad.webp" width="900" height="517" alt="CAD model of Autobot"><figcaption>The CAD model</figcaption></figure>
       </div>
-      <div class="outcome"><span>4th of 20 teams</span></div>
     </div>
   </article>
 
   <!-- ================= LOG ================= -->
-  <div id="log" class="label mono"><span>Experience</span></div>
+  <h2 id="log" class="label">Experience</h2>
   <div class="log">
-    <div class="item"><h4>MACH Liquid Rocketry<span class="live"></span></h4><p>Propulsion and structures: pressure tank, injector, torch igniter. Built an automated tank stress-check sheet for the team.</p><span class="when mono">2026 to now</span></div>
-    <div class="item"><h4>TMU CanSat<span class="live"></span></h4><p>Payload CAD in Onshape to a 500 g limit, 3D-printed prototypes, co-authored the PDR (89%, 3rd of 15).</p><span class="when mono">2026 to now</span></div>
-    <div class="item"><h4>SkyDrone UAV</h4><p>KiCad schematics linking flight controller, Raspberry Pi, LiDAR and camera.</p><span class="when mono">2025 to 2026</span></div>
+    <div class="item"><h4>MACH Liquid Rocketry<span class="live"></span></h4><p>Propulsion and structures: pressure tank, injector, torch igniter. Built an automated tank stress-check sheet for the team.</p><span class="when">2026 to now</span></div>
+    <div class="item"><h4>TMU CanSat<span class="live"></span></h4><p>Payload CAD in Onshape to a 500 g limit, 3D-printed prototypes, co-authored the PDR (89%, 3rd of 15).</p><span class="when">2026 to now</span></div>
+    <div class="item"><h4>SkyDrone UAV</h4><p>KiCad schematics linking flight controller, Raspberry Pi, LiDAR and camera.</p><span class="when">2025 to 2026</span></div>
   </div>
 
   <!-- ================= CERTIFICATIONS: edit the list in js/certifications.js ================= -->
   <section id="certs">
-    <div class="label mono"><span>Certifications</span><span id="certNote"></span></div>
+    <h2 class="label">Certifications</h2>
     <div class="log" id="certRows"></div>
   </section>
 </main>
@@ -255,19 +196,19 @@
       <input type="hidden" name="access_key" value="621228c0-b776-4770-9d7f-0c74620a78ba">
       <input type="hidden" name="from_name" value="Portfolio website">
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-      <div class="f"><label class="mono" for="n">Name</label><input id="n" autocomplete="name" name="name" required></div>
-      <div class="f"><label class="mono" for="e">Email</label><input id="e" autocomplete="email" name="email" type="email" required></div>
-      <div class="f"><label class="mono" for="c">Company</label><input id="c" autocomplete="organization" name="company" required></div>
-      <div class="f"><label class="mono" for="r">Role</label><input id="r" autocomplete="organization-title" name="role" required></div>
-      <div class="f full"><label class="mono" for="q">I'd like</label>
+      <div class="f"><label  for="n">Name</label><input id="n" autocomplete="name" name="name" required></div>
+      <div class="f"><label  for="e">Email</label><input id="e" autocomplete="email" name="email" type="email" required></div>
+      <div class="f"><label  for="c">Company</label><input id="c" autocomplete="organization" name="company" required></div>
+      <div class="f"><label  for="r">Role</label><input id="r" autocomplete="organization-title" name="role" required></div>
+      <div class="f full"><label  for="q">I'd like</label>
         <select id="q" name="request" required><option value="Resume">Your resume</option><option value="Certification proof">Proof of a certification</option><option value="Interview / chat">An interview or chat</option><option value="Project question">To ask about a project</option><option value="Other">Something else</option></select></div>
-      <div class="f full"><label class="mono" for="m">Message</label><textarea id="m" name="message"></textarea></div>
+      <div class="f full"><label  for="m">Message</label><textarea id="m" name="message"></textarea></div>
       <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
       <button class="send" type="submit">Send request <span>→</span></button>
       <div class="status" id="st" role="status"></div>
     </form>
   </div>
-  <footer class="mono"><span>© <span id="yr"></span> Nitin Rozino Arockia</span><span>Toronto, Canada</span></footer>
+  <footer ><span>© <span id="yr"></span> Nitin Rozino Arockia</span><span>Toronto, Canada</span></footer>
 </section>
 
 <button class="play" id="play" type="button">Play animations</button>
