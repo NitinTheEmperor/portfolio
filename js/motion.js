@@ -100,9 +100,11 @@ function folders() {
 
 /* ---------- Text: headings rise, sentences ink in, lists follow ---------- */
 function text() {
-  const about = document.querySelector('.about p'), words = about.textContent.split(' ').map((w) => Object.assign(document.createElement('span'), { textContent: w }));
-  about.replaceChildren(...words.flatMap((w) => [w, ' ']));
-  const ink = () => { const r = about.getBoundingClientRect(), t = clamp((innerHeight * .92 - r.top) / (innerHeight * .5)); words.forEach((w, i) => { w.style.opacity = .16 + .84 * clamp(t * (words.length + 6) - i, 0, 1); }); };
+  // Wrap every word in both About paragraphs, links included, then darken them one by one as you scroll
+  const paras = [...document.querySelectorAll('.about p')], words = [], span = (t) => { const s = Object.assign(document.createElement('span'), { textContent: t }); words.push(s); return s; };
+  const wrap = (node) => [...node.childNodes].forEach((c) => (c.nodeType === 3 ? c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map((t) => (t.trim() ? span(t) : t))) : wrap(c)));
+  paras.forEach(wrap);
+  const ink = () => { const t = clamp((innerHeight * .92 - paras[0].getBoundingClientRect().top) / (innerHeight * .6)); words.forEach((w, i) => { w.style.opacity = .16 + .84 * clamp(t * (words.length + 6) - i, 0, 1); }); };
   addEventListener('scroll', ink, { passive: true }); addEventListener('resize', ink); ink();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); animate(e.target.kids, { opacity: [0, 1], translateY: [34, 0], duration: 800, delay: stagger(75), ease: 'outExpo' }); }), { threshold: .15 });
   document.querySelectorAll('.tools, .project .text, .pics, .log, .contact-grid > div').forEach((el) => {
