@@ -52,3 +52,6 @@
     finally { b.disabled = false; if (window.hcaptcha) hcaptcha.reset(); }
   });
 }
+
+// Folder textures load last
+addEventListener('load', () => document.documentElement.classList.add('tex'));
