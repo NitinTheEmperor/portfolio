@@ -49,12 +49,14 @@ async function opening() {
     s.el.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button) return;
       e.preventDefault(); s.el.setPointerCapture(e.pointerId); s.el.style.zIndex = ++top;
-      const x = e.clientX - s.px, y = e.clientY - s.py, move = (m) => { s.px = m.clientX - x; s.py = m.clientY - y; };
+      const x = e.clientX - s.px, y = e.clientY - s.py, move = (m) => { s.px = m.clientX - x; s.py = m.clientY - y; s.dragged ||= Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) > 5; };
+      s.dragged = false;
       s.el.addEventListener('pointermove', move);
       const stop = () => s.el.removeEventListener('pointermove', move);
       s.el.addEventListener('pointerup', stop, { once: true }); s.el.addEventListener('pointercancel', stop, { once: true });
     });
-    s.el.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') animate(s, { hop: [0, 1], duration: 750, ease: 'inOutQuad', onComplete: () => { s.hop = 0; } }); });
+    s.el.addEventListener('click', (e) => { if (s.dragged) e.preventDefault(); // dragging the moonlog sticker should not open it
+      if (e.pointerType && e.pointerType !== 'mouse') animate(s, { hop: [0, 1], duration: 750, ease: 'inOutQuad', onComplete: () => { s.hop = 0; } }); });
   });
 
   // Name and intro are already on screen; only the pictures wait

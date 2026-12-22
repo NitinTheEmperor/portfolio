@@ -46,7 +46,7 @@ header.bar { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-
 .js .scrap > :is(img, svg) { animation: sway 1.9s steps(4) infinite alternate; } .scrap:nth-child(even) > :is(img, svg) { animation-duration: 2.6s !important; animation-direction: alternate-reverse !important; }
 .js .rest .scrap > * { animation-play-state: paused !important; }
 @keyframes sway { from { transform: translateY(-3px) rotate(-1.3deg); } to { transform: translateY(3px) rotate(1.3deg); } }
-@media (hover: hover) { .js .scrap:not(.swatch) { cursor: grab; } .js .scrap:active { cursor: grabbing; } } .scrap img { user-select: none; -webkit-user-drag: none; }
+@media (hover: hover) { .js .scrap:not(.swatch) { cursor: grab; } .js .scrap.badge { cursor: pointer; } .js .scrap:active { cursor: grabbing; } .badge > span { transition: scale .25s; } .badge:hover > span { scale: 1.08; } } .scrap img { user-select: none; -webkit-user-drag: none; }
 
 /* ---------- Story ---------- */
 .film { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; } .says { position: relative; z-index: 2; padding: 11svh var(--pad) 0; max-width: 17em; font-size: clamp(34px, 4.6vw, 80px); line-height: 1.03; font-weight: 550; letter-spacing: -.042em; } .says span { display: inline-block; }
