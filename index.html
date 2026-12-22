@@ -21,7 +21,7 @@
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script>{ const c = document.documentElement.classList; c.add('js', 'wait'); setTimeout(() => c.remove('wait'), 4000); }</script>
+<script>{ const c = document.documentElement.classList; c.add('js', 'wait'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('still'); setTimeout(() => c.remove('wait'), 4000); }</script>
 </head>
 <body>
 
@@ -58,6 +58,40 @@
     </div>
   </section>
 
+  <!-- ================= FILM: how OUR GPA happened, one short line at a time ================= -->
+  <section class="film" id="film" aria-label="How OUR GPA was made">
+    <div class="pin">
+      <div class="beat">
+        <span class="stk sw s1"></span>
+        <figure class="stk drawing"><img src="images/scrap-drawing.webp" width="1638" height="416" alt="OpenRocket side drawing of the rocket"></figure>
+        <p>It started as a drawing.</p>
+      </div>
+      <div class="beat">
+        <span class="stk sw s2"></span>
+        <figure class="stk model"><img src="images/cut-cad.webp" width="1219" height="327" alt="CAD model of the rocket"></figure>
+        <figure class="stk cutaway"><img src="images/cut-section.webp" width="945" height="332" alt="Cutaway of the same model"></figure>
+        <p>Then it was a model.</p>
+      </div>
+      <div class="beat">
+        <span class="stk sw s3"></span>
+        <figure class="stk team"><img src="images/scrap-team.webp" width="900" height="1200" alt="The five-person OUR GPA team"></figure>
+        <figure class="stk real"><img src="images/cut-rocket.webp" width="492" height="1896" alt="The finished rocket"></figure>
+        <p>Then five of us built it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WALL: the countdown, then the launch photo breaks through ================= -->
+  <section class="wall" id="wall" aria-label="Launch day">
+    <div class="pin">
+      <figure><img src="images/hero.jpg" width="2400" height="1349" loading="lazy" alt="The OUR GPA rocket climbing into a blue sky on a trail of smoke"><figcaption class="mono">OUR GPA, launch day</figcaption></figure>
+      <div class="rows" id="rows" aria-hidden="true"></div>
+      <strong class="word" id="word" aria-hidden="true">3</strong>
+      <canvas id="burst" aria-hidden="true"></canvas>
+      <div class="tags"><span>2nd highest apogee</span><span>Shortest Rocket award</span></div>
+    </div>
+  </section>
+
   <!-- ================= ABOUT ================= -->
   <section class="about" id="about">
     <div class="mono" style="color:var(--muted)">About</div>
@@ -71,16 +105,6 @@
         <div><b>Making</b><span>3D printing, fabrication</span></div>
         <div><b>Teams</b><span>MACH, CanSat, SkyDrone</span></div>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= WALL: one word at a time, then the launch photo breaks through ================= -->
-  <section class="wall" id="wall" aria-label="Design, build, test, fly">
-    <div class="pin">
-      <figure><img src="images/hero.jpg" width="2400" height="1349" loading="lazy" alt="The OUR GPA rocket climbing into a blue sky on a trail of smoke"><figcaption class="mono">OUR GPA, launch day</figcaption></figure>
-      <div class="rows" id="rows" aria-hidden="true"></div>
-      <strong class="word" id="word" aria-hidden="true">design</strong>
-      <canvas id="burst" aria-hidden="true"></canvas>
     </div>
   </section>
 
@@ -129,10 +153,10 @@
     </div>
   </article>
 
-  <!-- 02 FORGE (to use a real picture: <figure class="main" data-full="images/forge.jpg"><img src="images/forge.jpg" alt="..."></figure>) -->
+  <!-- 02 FORGE (when you have a picture, swap the "soon" figure for: <figure class="main" data-full="images/forge.jpg"><img src="images/forge.jpg" alt="..."></figure>) -->
   <article id="forge" class="project flip">
     <div class="visuals">
-      <figure class="main drawn"><img src="images/cut-part.webp" width="771" height="692" loading="lazy" alt="Drawing of a flanged machine part"></figure>
+      <figure class="main soon"><div><b>Coming soon</b><span>Pictures to be added</span></div></figure>
     </div>
     <div class="text">
       <div class="top mono"><span>02 / Software + CAD</span><span>Nov 2026</span></div>
@@ -158,7 +182,7 @@
   <!-- 03 HADFIELD (picture: same, with images/hadfield.jpg) -->
   <article id="hadfield" class="project">
     <div class="visuals">
-      <figure class="main drawn moon"><img src="images/cut-moon.webp" width="900" height="900" loading="lazy" alt="Drawing of the Moon"></figure>
+      <figure class="main soon"><div><b>Coming soon</b><span>Pictures to be added</span></div></figure>
     </div>
     <div class="text">
       <div class="top mono"><span>03 / Mission planning</span><span>Nov 2026</span></div>
@@ -222,8 +246,8 @@
   </div>
 
   <!-- ================= CERTIFICATIONS: edit the list in js/certifications.js ================= -->
-  <section id="certs" hidden>
-    <div class="label mono"><span>Certifications</span><span>Proof on request</span></div>
+  <section id="certs">
+    <div class="label mono"><span>Certifications</span><span id="certNote"></span></div>
     <div class="log" id="certRows"></div>
   </section>
 </main>
@@ -256,11 +280,15 @@
   <footer class="mono"><span>© <span id="yr"></span> Nitin Rozino Arockia</span><span>Toronto, Canada</span></footer>
 </section>
 
+<button class="play" id="play" type="button">Play animations</button>
+
 <div class="lb" id="lb"><img alt=""></div>
 
 <script src="js/certifications.js"></script>
 <script src="js/main.js"></script>
-<script type="module" src="js/motion.js"></script>
+<script src="vendor/anime.umd.min.js"></script>
+<script src="js/dots.js"></script>
+<script src="js/motion.js"></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

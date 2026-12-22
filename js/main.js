@@ -9,10 +9,10 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
   matchMedia('(min-width: 901px)').addEventListener('change', () => menu(false));
 
-  // Certifications: placeholder rows never show on the live site
-  const certs = (window.CERTIFICATIONS || []).filter(c => !(c.todo && location.hostname === 'nitinarockia.vercel.app'));
-  document.getElementById('certs').hidden = !certs.length;
-  if (!certs.length) document.querySelectorAll('[data-certs]').forEach(a => a.style.display = 'none');
+  // Certifications
+  const certs = window.CERTIFICATIONS || [];
+  document.getElementById('certNote').textContent = certs.length ? 'Proof on request' : '';
+  if (!certs.length) document.getElementById('certRows').innerHTML = '<div class="item"><h4>Soon to be added</h4></div>';
   certs.forEach(c => {
     const row = document.createElement('div'), h = document.createElement('h4'), p = document.createElement('p'), b = document.createElement('button');
     row.className = 'item'; h.textContent = c.name; p.textContent = [c.from, c.when].filter(Boolean).join(', ');
