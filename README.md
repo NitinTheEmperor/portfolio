@@ -14,3 +14,5 @@ Personal portfolio site for a third-year Aerospace Engineering student at Toront
 Plain HTML, CSS and JavaScript — no framework or build step. Hosted on Vercel; the request form uses Web3Forms with hCaptcha.
 
 To change the certifications list, edit `js/certifications.js`.
+
+Styles are in `css/style.css`, the form and menus in `js/main.js`, and all animation in `js/motion.js` (uses anime.js 4.5.0, MIT, stored in `vendor/`). To swap a project drawing for a real picture, see the comment above Forge in `index.html`.
