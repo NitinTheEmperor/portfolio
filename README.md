@@ -12,3 +12,5 @@ Personal portfolio site for a third-year Aerospace Engineering student at Toront
 
 ## Built with
 Plain HTML, CSS and JavaScript — no framework or build step. Hosted on Vercel; the request form uses Web3Forms with hCaptcha.
+
+To change the certifications list, edit `js/certifications.js`.
