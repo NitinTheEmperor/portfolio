@@ -3,7 +3,7 @@
 const { animate, createTimeline, stagger } = window.anime;
 
 const $ = (id) => document.getElementById(id);
-const root = document.documentElement; let still = root.classList.contains('still');
+const root = document.documentElement;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const loaded = (img) => (img.complete && img.naturalWidth ? Promise.resolve(img) : new Promise((ok, no) => { img.onload = () => ok(img); img.onerror = no; }));
 
@@ -13,7 +13,6 @@ async function opening() {
   const box = $('collage'), hero = $('hero'), crop = $('crop'), lead = $('lead');
   const scraps = [...box.querySelectorAll('.scrap')].map((el) => ({ el, depth: +el.dataset.depth, out: 0, size: 0, px: 0, py: 0, hop: 0 }));
   const ready = () => root.classList.remove('wait');
-  if (still) { ready(); return; }
   const hero0 = scraps.find((s) => s.el.classList.contains('pad'));
   const place = () => {
     const w = hero.clientWidth, h = Math.min(hero.clientHeight, innerHeight);
@@ -73,7 +72,6 @@ async function opening() {
 
 /* ---------- Story: each line brings in its rocket, about two seconds in all ---------- */
 function film() {
-  if (still) return;
   const section = $('film'), lines = [...section.querySelectorAll('.says span')], [drawing, model, real] = ['.f1', '.f2', '.f3'].map((q) => section.querySelector(q));
   if (section.getBoundingClientRect().bottom < 0) return;
   [...lines, drawing, model, real].forEach((el) => { el.style.opacity = 0; });
@@ -91,7 +89,7 @@ function film() {
 /* ---------- Folders: open, then go to the project ---------- */
 function folders() {
   document.querySelectorAll('.folder').forEach((a) => a.addEventListener('click', (e) => {
-    if (still || e.metaKey || e.ctrlKey || e.shiftKey) return; // plain link behaviour
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // plain link behaviour
     e.preventDefault(); a.classList.add('open');
     setTimeout(() => document.querySelector(a.hash).scrollIntoView(), 380);
     setTimeout(() => a.classList.remove('open'), 1600);
@@ -100,7 +98,6 @@ function folders() {
 
 /* ---------- Text: headings rise, sentences ink in, lists follow ---------- */
 function text() {
-  if (still) return;
   const about = document.querySelector('.about p'), words = about.textContent.split(' ').map((w) => Object.assign(document.createElement('span'), { textContent: w }));
   about.replaceChildren(...words.flatMap((w) => [w, ' ']));
   const ink = () => { const r = about.getBoundingClientRect(), t = clamp((innerHeight * .92 - r.top) / (innerHeight * .5)); words.forEach((w, i) => { w.style.opacity = .16 + .84 * clamp(t * (words.length + 6) - i, 0, 1); }); };
@@ -115,6 +112,4 @@ function text() {
 const start = () => [opening, film, text].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
 folders();
 start();
-// Devices set to reduce motion get a calm page and a button to play it anyway
-$('play').addEventListener('click', () => { still = false; root.classList.remove('still'); scrollTo(0, 0); start(); });
 }
