@@ -21,6 +21,8 @@
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="vendor/anime.umd.min.js" as="script">
+<link rel="preload" href="js/motion.js" as="script">
 <script>{ const c = document.documentElement.classList; c.add('js', 'wait'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) c.add('still'); setTimeout(() => c.remove('wait'), 4000); }</script>
 </head>
 <body>
@@ -42,7 +44,7 @@
       <figure class="scrap cloud" data-depth="0.6"><img src="images/scrap-cloud.webp" width="620" height="440" alt=""></figure>
       <figure class="scrap field" data-depth="0.8"><img src="images/scrap-robot.webp" width="660" height="520" alt="The finished Autobot robot"></figure>
       <figure class="scrap flight" data-depth="1.1"><img src="images/scrap-flight.webp" width="520" height="1040" alt="OUR GPA in flight, trailing fire"><figcaption>Liftoff</figcaption></figure>
-      <figure class="scrap pad" data-depth="0.9"><img src="images/scrap-pad.webp" width="460" height="640" alt="Nitin crouched behind the OUR GPA rocket on its launch rail"><figcaption>OUR GPA, on the pad</figcaption></figure>
+      <figure class="scrap pad" data-depth="0.9"><img fetchpriority="high" src="images/scrap-pad.webp" width="460" height="640" alt="Nitin crouched behind the OUR GPA rocket on its launch rail"><figcaption>OUR GPA, on the pad</figcaption></figure>
       <span class="scrap badge" data-depth="1.3"><svg viewBox="0 0 419 312" aria-hidden="true"><path fill-rule="evenodd" d="M20,94 L8,125 L4,152 L6,183 L14,212 L28,239 L42,257 L66,278 L95,294 L123,303 L150,307 L361,307 L371,305 L385,299 L400,286 L408,274 L414,252 L414,107 L411,94 L403,79 L392,68 L382,62 L364,57 L294,56 L275,47 L249,19 L234,11 L204,5 L158,5 L122,12 L98,21 L79,31 L58,46 L40,64 Z M143,42 L166,39 L193,40 L171,54 L150,74 L140,87 L128,109 L121,129 L118,145 L118,175 L121,191 L130,216 L146,242 L164,261 L180,273 L194,280 L194,282 L166,282 L137,277 L114,269 L95,259 L77,246 L54,221 L42,199 L36,180 L34,155 L37,136 L43,119 L58,94 L77,74 L95,61 L119,49 Z"/></svg></span>
       <figure class="scrap flame" data-depth="1.2"><img src="images/scrap-flame.webp" width="500" height="600" alt=""></figure>
       <figure class="scrap cad" data-depth="1.5"><img src="images/cut-cad.webp" width="1219" height="327" alt="CAD model of the rocket"></figure>
@@ -52,31 +54,23 @@
       <i class="crop" id="crop" aria-hidden="true"></i>
     </div>
     <div class="intro">
-      <h1><span>Nitin</span> <span>Rozino</span> <span>Arockia</span></h1>
+      <h1><span><b>Nitin</b></span> <span><b>Rozino</b></span> <span><b>Arockia</b></span></h1>
       <p class="big" id="lead">Aerospace engineering student at Toronto Metropolitan University. I design rocket and satellite hardware in CAD, draft the electrical schematics, and simulate flight. Then I build&nbsp;it.</p>
       <div class="meta mono"><span>3rd year B.Eng</span><span>Toronto, ON</span><span>Open to internships</span></div>
     </div>
   </section>
 
-  <!-- ================= FILM: how OUR GPA happened, one short line at a time ================= -->
+  <!-- ================= FILM: drawing, model, rocket, lined up one after another ================= -->
   <section class="film" id="film" aria-label="How OUR GPA was made">
     <div class="pin">
-      <div class="beat">
-        <span class="stk sw s1"></span>
-        <figure class="stk drawing"><img src="images/scrap-drawing.webp" width="1638" height="416" alt="OpenRocket side drawing of the rocket"></figure>
-        <p>It started as a drawing.</p>
-      </div>
-      <div class="beat">
-        <span class="stk sw s2"></span>
-        <figure class="stk model"><img src="images/cut-cad.webp" width="1219" height="327" alt="CAD model of the rocket"></figure>
-        <figure class="stk cutaway"><img src="images/cut-section.webp" width="945" height="332" alt="Cutaway of the same model"></figure>
-        <p>Then it was a model.</p>
-      </div>
-      <div class="beat">
-        <span class="stk sw s3"></span>
-        <figure class="stk team"><img src="images/scrap-team.webp" width="900" height="1200" alt="The five-person OUR GPA team"></figure>
-        <figure class="stk real"><img src="images/cut-rocket.webp" width="492" height="1896" alt="The finished rocket"></figure>
-        <p>Then five of us built it.</p>
+      <div class="says"><p>It started as a drawing, an idea.</p><p>Then it was a model.</p><p>Then it was built.</p></div>
+      <img loading="lazy" class="hill" src="images/hill.webp" width="1200" height="517" alt="">
+      <figure class="team"><img loading="lazy" src="images/scrap-team.webp" width="780" height="910" alt="The five-person OUR GPA team"></figure>
+      <div class="line">
+        <figure class="f1"><figcaption>the drawing</figcaption><img loading="lazy" src="images/fig-drawing.webp" width="163" height="1000" alt="OpenRocket drawing of the rocket"></figure>
+        <figure class="f2"><figcaption>the model</figcaption><img loading="lazy" src="images/fig-model.webp" width="239" height="900" alt="CAD model of the rocket"></figure>
+        <figure class="f3"><figcaption>the inside</figcaption><img loading="lazy" src="images/fig-inside.webp" width="307" height="900" alt="Cutaway of the model"></figure>
+        <figure class="f4"><figcaption>the real one</figcaption><img loading="lazy" src="images/fig-real.webp" width="234" height="900" alt="The finished rocket"></figure>
       </div>
     </div>
   </section>
@@ -84,7 +78,7 @@
   <!-- ================= WALL: the countdown, then the launch photo breaks through ================= -->
   <section class="wall" id="wall" aria-label="Launch day">
     <div class="pin">
-      <figure><img src="images/hero.jpg" width="2400" height="1349" loading="lazy" alt="The OUR GPA rocket climbing into a blue sky on a trail of smoke"><figcaption class="mono">OUR GPA, launch day</figcaption></figure>
+      <figure><img src="images/web-hero.webp" width="1920" height="1079" loading="lazy" alt="The OUR GPA rocket climbing into a blue sky on a trail of smoke"><figcaption class="mono">OUR GPA, launch day</figcaption></figure>
       <div class="rows" id="rows" aria-hidden="true"></div>
       <strong class="word" id="word" aria-hidden="true">3</strong>
       <canvas id="burst" aria-hidden="true"></canvas>
@@ -108,28 +102,24 @@
     </div>
   </section>
 
-  <!-- ================= PLATE: the four projects, redrawn in dots as you scroll ================= -->
-  <section class="plate" id="work">
-    <div class="pin">
-      <canvas id="dots" aria-hidden="true"></canvas>
-      <div class="edge mono"><span>Projects</span><span><span id="plateNo">1</span> / 4</span></div>
-      <div class="plate-words" id="plateWords">
-        <div><h2>OUR GPA</h2><p>A model rocket, from CAD to launch. 2nd highest apogee.</p></div>
-        <div><h2>Forge</h2><p>A CAD modeller you control hands-free. 2nd of 75 teams.</p></div>
-        <div><h2>Hadfield</h2><p>A lunar landing planner on NASA terrain. 2nd runner-up.</p></div>
-        <div><h2>Autobot</h2><p>A competition robot. 4th of 20 teams.</p></div>
-      </div>
-      <nav class="index mono" id="index" aria-label="Projects"><a href="#our-gpa">Rocketry</a><a href="#forge">Software + CAD</a><a href="#hadfield">Mission planning</a><a href="#autobot">Robotics</a></nav>
+  <!-- ================= PROJECT FOLDERS: click one to open it ================= -->
+  <section class="folders" id="work">
+    <h2>Projects</h2>
+    <div class="desk">
+      <a class="folder" href="#our-gpa"><span class="back"></span><span class="sheet-1"><img src="images/web-mars-cad.webp" width="900" height="568" loading="lazy" alt=""></span><span class="sheet-2"><img src="images/web-mars-launch.webp" width="1000" height="1499" loading="lazy" alt=""></span><span class="sheet-3"><img src="images/scrap-pad.webp" width="460" height="640" loading="lazy" alt=""></span><span class="front"><b>OUR GPA</b><i>Rocketry</i></span></a>
+      <a class="folder" href="#forge"><span class="back"></span><span class="sheet-1"></span><span class="sheet-2"></span><span class="sheet-3 note">Coming soon</span><span class="front"><b>Forge</b><i>Software + CAD</i></span></a>
+      <a class="folder" href="#hadfield"><span class="back"></span><span class="sheet-1"></span><span class="sheet-2"></span><span class="sheet-3 note">Coming soon</span><span class="front"><b>Hadfield</b><i>Mission planning</i></span></a>
+      <a class="folder" href="#autobot"><span class="back"></span><span class="sheet-1"><img src="images/web-mfc-cad.webp" width="900" height="517" loading="lazy" alt=""></span><span class="sheet-2"><img src="images/web-mfc-action.webp" width="533" height="799" loading="lazy" alt=""></span><span class="sheet-3"><img src="images/scrap-robot.webp" width="660" height="520" loading="lazy" alt=""></span><span class="front"><b>Autobot</b><i>Robotics</i></span></a>
     </div>
   </section>
 
   <!-- 01 MARS -->
   <article id="our-gpa" class="project">
     <div class="visuals">
-      <figure class="tallmain" data-full="images/mars-launch.jpg"><img src="images/mars-launch.jpg" width="1200" height="1799" alt="OUR GPA rocket launch"><figcaption>Liftoff</figcaption></figure>
-      <figure class="light" data-full="images/mars-cad.png"><img src="images/mars-cad.png" width="1080" height="682" alt="Rocket CAD and cutaway"><figcaption>Onshape assembly</figcaption></figure>
-      <figure class="light" data-full="images/mars-section.png"><img src="images/mars-section.png" width="555" height="238" alt="Cutaway of the rocket showing the electronics, airframe and motor mount"><figcaption>Section view</figcaption></figure>
-      <figure class="light wide" data-full="images/mars-cad-side.png"><img src="images/mars-cad-side.png" width="1590" height="377" alt="OpenRocket side view with centre of gravity and centre of pressure"><figcaption>OpenRocket model</figcaption></figure>
+      <figure class="tallmain" data-full="images/mars-launch.jpg"><img src="images/web-mars-launch.webp" width="1000" height="1499" alt="OUR GPA rocket launch"><figcaption>Liftoff</figcaption></figure>
+      <figure class="light" data-full="images/mars-cad.png"><img src="images/web-mars-cad.webp" width="900" height="568" alt="Rocket CAD and cutaway"><figcaption>Onshape assembly</figcaption></figure>
+      <figure class="light" data-full="images/mars-section.png"><img src="images/web-mars-section.webp" width="555" height="238" alt="Cutaway of the rocket showing the electronics, airframe and motor mount"><figcaption>Section view</figcaption></figure>
+      <figure class="light wide" data-full="images/mars-cad-side.png"><img src="images/web-mars-cad-side.webp" width="1100" height="261" alt="OpenRocket side view with centre of gravity and centre of pressure"><figcaption>OpenRocket model</figcaption></figure>
     </div>
     <div class="text">
       <div class="top mono"><span>01 / Rocketry</span><span>Jan – Mar 2025</span></div>
@@ -212,8 +202,8 @@
   <!-- 04 AUTOBOT -->
   <article id="autobot" class="project flip">
     <div class="visuals">
-      <figure class="tallmain" data-full="images/mfc-action.jpg"><img src="images/mfc-action.jpg" width="533" height="799" alt="Autobot on the competition floor" style="object-position:50% 70%"><figcaption>Competition floor</figcaption></figure>
-      <figure class="light" style="grid-column:1/-1;aspect-ratio:16/8" data-full="images/mfc-cad.png"><img src="images/mfc-cad.png" width="970" height="557" alt="Autobot CAD"><figcaption>CAD iteration</figcaption></figure>
+      <figure class="tallmain" data-full="images/mfc-action.jpg"><img src="images/web-mfc-action.webp" width="533" height="799" alt="Autobot on the competition floor" style="object-position:50% 70%"><figcaption>Competition floor</figcaption></figure>
+      <figure class="light" style="grid-column:1/-1;aspect-ratio:16/8" data-full="images/mfc-cad.png"><img src="images/web-mfc-cad.webp" width="900" height="517" alt="Autobot CAD"><figcaption>CAD iteration</figcaption></figure>
     </div>
     <div class="text">
       <div class="top mono"><span>04 / Robotics</span><span>Sep – Dec 2025</span></div>
@@ -284,11 +274,10 @@
 
 <div class="lb" id="lb"><img alt=""></div>
 
-<script src="js/certifications.js"></script>
-<script src="js/main.js"></script>
-<script src="vendor/anime.umd.min.js"></script>
-<script src="js/dots.js"></script>
-<script src="js/motion.js"></script>
+<script src="js/certifications.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="vendor/anime.umd.min.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>
