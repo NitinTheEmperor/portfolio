@@ -11,7 +11,7 @@ const loaded = (img) => (img.complete && img.naturalWidth ? Promise.resolve(img)
 /* ---------- Opening: everything bursts out of one small photo ---------- */
 async function opening() {
   const box = $('collage'), hero = $('hero'), crop = $('crop'), lead = $('lead');
-  const scraps = [...box.querySelectorAll('.scrap')].map((el) => ({ el, depth: +el.dataset.depth, out: 0, size: 0, px: 0, py: 0, hop: 0 }));
+  const scraps = [...box.querySelectorAll('.scrap')].map((el) => ({ el, depth: +el.dataset.depth, out: 0, size: 0 }));
   const ready = () => root.classList.remove('wait');
   const hero0 = scraps.find((s) => s.el.classList.contains('pad'));
   const place = () => {
@@ -19,7 +19,7 @@ async function opening() {
     scraps.forEach((s) => { s.cx = s.el.offsetLeft + s.el.offsetWidth / 2 + box.offsetLeft; s.cy = s.el.offsetTop + s.el.offsetHeight / 2; s.dx = w / 2 - s.cx; s.dy = h / 2 - s.cy; });
   };
   let mx = 0, my = 0, sx = 0, sy = 0, live = true, done = false;
-  // Draws only while something moves, then sleeps until the next scroll, mouse move, drag or tap
+  // Draws only while something moves, then sleeps until the next scroll or mouse move
   let awake = false;
   const wake = () => { if (!awake && live) { awake = true; requestAnimationFrame(render); } };
   const render = () => {
@@ -28,14 +28,14 @@ async function opening() {
     const y = scrollY, h = innerHeight, away = clamp(y / h);
     for (const s of scraps) {
       const back = 1 - s.out, k = s.depth;
-      const x = s.dx * back - s.dx * away * .55 * k + sx * k * 13 + s.px, v = s.dy * back - y * .16 * k + sy * k * 9 + s.py - Math.sin(s.hop * Math.PI) * 46;
-      s.el.style.transform = `translate3d(${x.toFixed(1)}px,${v.toFixed(1)}px,0) scale(${s.size.toFixed(3)}) rotate(${(away * (k - 1) * 9 + s.hop * 360).toFixed(2)}deg)`;
+      const x = s.dx * back - s.dx * away * .55 * k + sx * k * 13, v = s.dy * back - y * .16 * k + sy * k * 9;
+      s.el.style.transform = `translate3d(${x.toFixed(1)}px,${v.toFixed(1)}px,0) scale(${s.size.toFixed(3)}) rotate(${(away * (k - 1) * 9).toFixed(2)}deg)`;
     }
     if (!done) { // crop marks hug the first photo until it lands
       const r = hero0.el.getBoundingClientRect(), b = box.getBoundingClientRect(), g = 14;
       Object.assign(crop.style, { transform: `translate3d(${r.left - b.left - g}px,${r.top - b.top - g}px,0)`, width: `${r.width + g * 2}px`, height: `${r.height + g * 2}px` });
     }
-    awake = !done || Math.abs(mx - sx) + Math.abs(my - sy) > .0015 || scraps.some((s) => s.hop);
+    awake = !done || Math.abs(mx - sx) + Math.abs(my - sy) > .0015;
     if (awake) requestAnimationFrame(render);
   };
   await Promise.race([Promise.allSettled([...box.querySelectorAll('img')].map(loaded)), new Promise((ok) => setTimeout(ok, 1800))]);
@@ -43,22 +43,7 @@ async function opening() {
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = .5 - e.clientX / innerWidth; my = .5 - e.clientY / innerHeight; wake(); } }, { passive: true });
   new IntersectionObserver(([e]) => { live = e.isIntersecting; hero.classList.toggle('rest', !live); wake(); }).observe(hero);
   wake();
-  // Stickers: drag them with a mouse, tap them on a phone
-  let top = 1;
-  scraps.filter((s) => !s.el.classList.contains('swatch')).forEach((s) => {
-    s.el.addEventListener('dragstart', (e) => e.preventDefault());
-    s.el.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button) return;
-      e.preventDefault(); s.el.setPointerCapture(e.pointerId); s.el.style.zIndex = ++top;
-      const x = e.clientX - s.px, y = e.clientY - s.py, move = (m) => { s.px = m.clientX - x; s.py = m.clientY - y; wake(); s.dragged ||= Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) > 5; };
-      s.dragged = false;
-      s.el.addEventListener('pointermove', move);
-      const stop = () => s.el.removeEventListener('pointermove', move);
-      s.el.addEventListener('pointerup', stop, { once: true }); s.el.addEventListener('pointercancel', stop, { once: true });
-    });
-    s.el.addEventListener('click', (e) => { if (s.dragged) e.preventDefault(); // dragging the moonlog sticker should not open it
-      if (e.pointerType && e.pointerType !== 'mouse') animate(s, { hop: [0, 1], duration: 750, ease: 'inOutQuad', onUpdate: wake, onComplete: () => { s.hop = 0; wake(); } }); });
-  });
+  box.addEventListener('dragstart', (e) => e.preventDefault()); // the pictures stay put
 
   // Name and intro are already on screen; only the pictures wait
   const cut = lead.textContent.lastIndexOf(' ') + 1, tail = Object.assign(document.createElement('span'), { textContent: lead.textContent.slice(cut) });
