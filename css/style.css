@@ -99,7 +99,7 @@ header.bar { background: var(--paper); transition: background .4s, color .4s; }
 .tex .project, .tex .tab::before { background-size: 800px; } .tex .front { background-size: 560px; }
 
 /* ---------- Experience, certifications ---------- */
-.label { margin: 0 var(--pad); padding-bottom: 20px; border-bottom: 1px solid var(--ink); } #log { padding-top: 13vh; }
+.label { margin: 0 var(--pad); padding-bottom: 20px; border-bottom: 1px solid var(--ink); } #log { padding-top: 13vh; } #certs { scroll-margin-top: 13vh; }
 .log { margin: 0 var(--pad) 15vh; } .log .item { position: relative; display: grid; grid-template-columns: 1fr 1.3fr 150px; gap: 2vw; padding: 20px 0; border-bottom: 1px solid var(--line); align-items: baseline; } .log h4 { font-size: clamp(20px, 1.9vw, 29px); line-height: 1.2; font-weight: 550; letter-spacing: -.02em; } .log p { color: var(--muted); max-width: 60ch; } .log .when { text-align: right; }
 .log button { justify-self: end; background: none; border: 0; border-bottom: 2px solid var(--flame); font-weight: 600; font-size: 15px; padding: 10px 0 2px; cursor: pointer; }
 
@@ -128,10 +128,10 @@ footer { border-top: 1px solid var(--on-night-line); display: flex; flex-wrap: w
   .flame { --x: 84%; --y: 72%; --w: 15cqw; } .cad { --x: 3%; --y: 15%; --w: 50cqw; } .robot { --x: 54%; --y: 66%; --w: 33cqw; } .section { display: none; } .rocket { --x: 86%; --y: 15%; --w: min(17cqw, 13svh); } .scrap figcaption { display: none; }
   .about, .body, .contact-grid { grid-template-columns: 1fr; } .about { gap: 18px; padding: 76px var(--pad) 90px; } .tools { grid-template-columns: 1fr 1fr; column-gap: 20px; margin-top: 36px; }
   .says { font-size: clamp(36px, 10.4vw, 72px); padding-top: 84px; } .hill { height: 40svh; object-position: 34% 0; } .f1 { --x: 14%; --h: 43svh; } .f2 { --x: 48%; --h: 41svh; } .f3 { --x: 83%; --h: 47svh; }
-  .folders { padding: 80px var(--pad) 90px; } .folders h2 { font-size: 21vw; } .desk { grid-template-columns: 1fr 1fr; gap: 62px 16px; margin-top: 76px; } .front b { font-size: 9.6vw; }
+  .folders { padding: 80px var(--pad) 90px; } .about h2, .folders h2, .label, .contact h2 { font-size: clamp(48px, 14.5vw, 92px); } .desk { grid-template-columns: 1fr 1fr; gap: max(62px, 15vw) 16px; margin-top: 76px; } .front b { font-size: 9.6vw; }
   .project { padding-bottom: 110px; } .project h2 { font-size: 23vw; } .tab { --end: 44px; font-size: 14px; } #forge .tab { --x: 3vw; } #hadfield .tab { left: auto; right: 5%; } #autobot .tab { --x: 30vw; } .text p { font-size: 17px; } .did { font-size: 17px; } .pics { gap: 20px 12px; } #autobot .pics { grid-template-columns: 1fr; } .pics .paper.wide img { aspect-ratio: 16/8; }
-  #log { padding-top: 80px; } .log { margin-bottom: 80px; } .log .item { grid-template-columns: 1fr; gap: 6px; } .log .when { text-align: left; } .log button { justify-self: start; }
-  .contact { padding-top: 76px; } .contact h2 { font-size: 21vw; } .contact-grid { gap: 44px; padding-bottom: 72px; } form { grid-template-columns: 1fr; }
+  #log { padding-top: 80px; } #certs { scroll-margin-top: 76px; } .log { margin-bottom: 80px; } .log .item { grid-template-columns: 1fr; gap: 6px; } .log .when { text-align: left; } .log button { justify-self: start; }
+  .contact { padding-top: 76px; } .contact-grid { gap: 44px; padding-bottom: 72px; } form { grid-template-columns: 1fr; }
 }
 @media (max-width: 345px) { .h-captcha { zoom: .9; } }
 @media (max-width: 360px) { .tab { --end: 36px; font-size: 13px; } .now { margin-left: 8px; padding-inline: 6px; font-size: 13px; } }
