@@ -24,6 +24,9 @@
   const look = () => { if (!queued) { queued = true; requestAnimationFrame(where); } };
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); addEventListener('load', look); where();
 
+  // Each section carries its own soft fade, so text melts into that section's colour under the bar
+  document.querySelectorAll('.hero, .film, .about, .folders, .project, .record, .contact').forEach(s => { s.classList.add('melts'); s.append(Object.assign(document.createElement('div'), { className: 'melt' })); });
+
   // Certifications
   const certs = window.CERTIFICATIONS || [];
   if (!certs.length) document.getElementById('certRows').innerHTML = '<div class="item"><h4>Soon to be added</h4></div>';
