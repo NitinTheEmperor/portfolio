@@ -16,16 +16,7 @@ h1, h2 { font: 400 clamp(46px, 5vw, 78px)/.95 var(--cond); text-transform: upper
 
 /* ---------- Top bar ---------- */
 header.bar { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 50px; padding: 8px var(--pad); font-size: 15px; font-weight: 600; transition: color .4s; }
-/* Solid bar. Whatever scrolls up blurs more and more and melts into its own section's colour before it reaches the bar */
-:root { --melt: 92px; } @media (max-width: 900px) { :root { --melt: 64px; } }
 header.bar { background: var(--paper); transition: background .4s, color .4s; }
-.bar::before, .bar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; pointer-events: none; opacity: 0; transition: opacity .3s; }
-.bar::before { height: var(--melt); -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
-.bar::after { height: calc(var(--melt) * .62); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask: linear-gradient(#000 25%, transparent); mask: linear-gradient(#000 25%, transparent); }
-.melts { position: relative; } .melt { position: absolute; inset: 0 0 60px; z-index: 30; pointer-events: none; opacity: 0; transition: opacity .3s; } .scrolled .melt { opacity: 1; }
-.melt::before { --m: var(--bg, var(--paper)); content: ""; position: sticky; top: 50px; display: block; height: var(--melt); background: linear-gradient(var(--m), color-mix(in srgb, var(--m) 86%, transparent) 22%, color-mix(in srgb, var(--m) 52%, transparent) 48%, color-mix(in srgb, var(--m) 18%, transparent) 74%, transparent); }
-.contact { --bg: var(--night); } #certs { scroll-margin-top: 98px; } @media (max-width: 900px) { #certs { scroll-margin-top: 70px; } }
-.scrolled:not(.menu) .bar::before, .scrolled:not(.menu) .bar::after { opacity: 1; }
 .menu header.bar { background: var(--night); color: var(--on-night); }
 .bar .name { padding-top: 4px; display: flex; align-items: center; gap: 9px; } .bar .name svg { width: 24px; } .bar nav { display: flex; gap: 26px; }
 .bar nav a, .bar .right a { padding: 8px 0 2px; border-bottom: 2px solid transparent; transition: border-color .25s, box-shadow .25s; } .bar nav a:is(:hover, [aria-current]) { border-color: currentColor; }
@@ -60,7 +51,7 @@ header.bar { background: var(--paper); transition: background .4s, color .4s; }
 @media (hover: hover) { .js .scrap:not(.swatch) { cursor: grab; } .js .scrap.badge { cursor: pointer; } .js .scrap:active { cursor: grabbing; } .badge > span { transition: scale .25s; } .badge:hover > span { scale: 1.08; } } .scrap img { user-select: none; -webkit-user-drag: none; }
 
 /* ---------- Story ---------- */
-.film { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: clip; } .says { position: relative; z-index: 2; padding: 11svh var(--pad) 0; max-width: 17em; font-size: clamp(34px, 4.6vw, 80px); line-height: 1.03; font-weight: 550; letter-spacing: -.042em; } .says span { display: inline-block; }
+.film { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; } .says { position: relative; z-index: 2; padding: 11svh var(--pad) 0; max-width: 17em; font-size: clamp(34px, 4.6vw, 80px); line-height: 1.03; font-weight: 550; letter-spacing: -.042em; } .says span { display: inline-block; }
 .hill { position: absolute; left: 0; bottom: 0; width: 100%; height: 44svh; object-fit: cover; object-position: 50% 0; }
 .film img:not(.hill) { position: absolute; left: var(--x); bottom: 4svh; height: var(--h); width: auto; max-width: none; translate: -50% 0; } .f1 { --x: 10%; --h: 48svh; border-radius: 8px; } .f2 { --x: 50%; --h: 46svh; } .f3 { --x: 85%; --h: 56svh; }
 
@@ -81,7 +72,7 @@ header.bar { background: var(--paper); transition: background .4s, color .4s; }
 .folder.open { z-index: 2; } .folder.open .front { transform: rotateX(-38deg); } .folder.open .sheet-1 { transform: translate(-16%, -52%) rotate(-15deg); } .folder.open .sheet-2 { transform: translate(18%, -58%) rotate(13deg); } .folder.open .sheet-3 { transform: translateY(-62%) rotate(2deg); }
 
 /* ---------- Projects ---------- */
-.project { --bg: var(--flame); --t: var(--ink); --edge: rgb(22 21 19 / .3); position: relative; margin-top: 58px; padding: clamp(66px, 5.6vw, 92px) var(--pad) clamp(110px, 10vw, 170px); background: var(--bg); color: var(--t); } .project + .project { margin-top: 0; }
+.project { --bg: var(--flame); --t: var(--ink); --edge: rgb(22 21 19 / .3); position: relative; margin-top: 58px; padding: clamp(40px, 5vw, 84px) var(--pad) clamp(110px, 10vw, 170px); background: var(--bg); color: var(--t); } .project + .project { margin-top: 0; }
 #forge { --bg: #c8b596; } #hadfield { --bg: var(--ink); --t: var(--on-night); --edge: rgb(236 234 228 / .4); } #autobot { --bg: #a63d12; --t: #fff4e8; --edge: rgb(255 244 232 / .45); }
 /* Folder tab: a flat middle with a curved end on each side (the first one sits on the page edge, so only its right end curves) */
 .tab { --end: 52px; --x: 0px; position: absolute; bottom: calc(100% - 1px); left: var(--x); isolation: isolate; padding: 14px 4px 10px var(--pad); font-weight: 600; white-space: nowrap; }

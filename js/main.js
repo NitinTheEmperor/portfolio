@@ -11,21 +11,17 @@
 
   document.querySelectorAll('.sheet a').forEach((a, i) => a.style.setProperty('--i', i));
 
-  // Top bar: frosted once you scroll, and the menu marks the section you are in
+  // The menu marks the section you are in
   const spots = ['about', 'work', 'log', 'certs', 'contact'].map(id => document.getElementById(id));
   let queued = false, here;
   const where = () => {
     queued = false;
-    document.documentElement.classList.toggle('scrolled', scrollY > 8);
     const now = spots.filter(s => s.getBoundingClientRect().top < innerHeight * .22).pop();
     if (now === here) return; here = now;
     document.querySelectorAll('.bar nav a, .sheet a').forEach(a => (now && a.hash === '#' + now.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
   };
   const look = () => { if (!queued) { queued = true; requestAnimationFrame(where); } };
   addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); addEventListener('load', look); where();
-
-  // Each section carries its own soft fade, so text melts into that section's colour under the bar
-  document.querySelectorAll('.hero, .film, .about, .folders, .project, .record, .contact').forEach(s => { s.classList.add('melts'); s.append(Object.assign(document.createElement('div'), { className: 'melt' })); });
 
   // Certifications
   const certs = window.CERTIFICATIONS || [];
