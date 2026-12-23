@@ -74,14 +74,43 @@ function film() {
   io.observe(section);
 }
 
-/* ---------- Folders: open, then go to the project ---------- */
+/* ---------- Folders: step inside. The folder's colour grows over the screen, its name becomes the big title ---------- */
+let watch; // reveals blocks as they scroll in (set up in text())
+const reveal = (kids, wait = 0) => kids.length && animate(kids, { opacity: [0, 1], translateY: [34, 0], duration: 800, delay: stagger(75, { start: wait }), ease: 'outExpo' });
 function folders() {
-  document.querySelectorAll('.folder').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // plain link behaviour
-    e.preventDefault(); a.classList.add('open');
-    setTimeout(() => document.querySelector(a.hash).scrollIntoView(), 380);
-    setTimeout(() => a.classList.remove('open'), 1600);
-  }));
+  const early = (a) => document.querySelectorAll(`${a.hash} img`).forEach((img) => { img.loading = 'eager'; });
+  let busy = false;
+  const enter = async (a) => {
+    const project = document.querySelector(a.hash), title = project.querySelector('h2'), name = a.querySelector('.front b'), blocks = [...project.querySelectorAll('.text, .pics')];
+    const land = () => project.scrollIntoView({ behavior: 'instant' }), wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const cover = Object.assign(document.createElement('div'), { className: 'cover' }), big = Object.assign(document.createElement('b'), { textContent: title.textContent });
+    try {
+      early(a); a.classList.add('open'); await wait(170);
+      const look = getComputedStyle(project), type = getComputedStyle(title), from = a.querySelector('.front').getBoundingClientRect(), small = name.getBoundingClientRect(), home = project.getBoundingClientRect(), spot = title.getBoundingClientRect();
+      Object.assign(cover.style, { backgroundColor: look.backgroundColor, backgroundImage: look.backgroundImage, backgroundSize: look.backgroundSize });
+      Object.assign(big.style, { left: `${spot.left}px`, top: `${spot.top - home.top}px`, color: look.color, fontSize: type.fontSize, lineHeight: type.lineHeight });
+      cover.append(big); document.body.append(cover);
+      const box = cover.getBoundingClientRect(), k = parseFloat(getComputedStyle(name).fontSize) / parseFloat(type.fontSize), go = { duration: 640, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both' };
+      const x = small.left - spot.left, y = small.top + small.height / 2 - box.top - (spot.top - home.top) - spot.height * k / 2;
+      name.style.visibility = 'hidden';
+      big.animate([{ transform: `translate(${x}px,${y}px) scale(${k})` }, { transform: 'none' }], go);
+      await cover.animate([{ clipPath: `inset(${from.top - box.top}px ${box.right - from.right}px ${box.bottom - from.bottom}px ${from.left}px round 12px)` }, { clipPath: 'inset(-24px -24px -24px -24px round 24px)' }], go).finished;
+      // The screen is covered: move the page underneath, then let the project settle in
+      blocks.forEach((el) => { if (watch) watch.unobserve(el); [...el.children].forEach((c) => { c.style.opacity = 0; }); });
+      land(); title.tabIndex = -1; title.focus({ preventScroll: true });
+      await Promise.race([Promise.allSettled([...project.querySelectorAll('.pics img')].slice(0, 3).map((img) => img.decode())), wait(350)]);
+      cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'both' }).finished.then(() => cover.remove());
+      blocks.forEach((el, i) => reveal([...el.children], i * 90));
+    } catch (err) { console.warn('Folder animation skipped:', err); cover.remove(); blocks.forEach((el) => [...el.children].forEach((c) => { c.style.opacity = 1; })); land(); }
+    a.classList.remove('open'); name.style.visibility = ''; busy = false;
+  };
+  document.querySelectorAll('.folder').forEach((a) => {
+    a.addEventListener('pointerenter', () => early(a), { once: true });
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // plain link behaviour
+      e.preventDefault(); if (!busy) { busy = true; enter(a); }
+    });
+  });
 }
 
 /* ---------- Text: headings rise, sentences ink in, lists follow ---------- */
@@ -96,10 +125,10 @@ function text() {
     words.forEach((w, i) => { const o = (.16 + .84 * clamp(t * (words.length + 6) - i)).toFixed(2); if (o !== shade[i]) w.style.opacity = shade[i] = o; }); // touch only the words that change
   };
   addEventListener('scroll', ink, { passive: true }); addEventListener('resize', ink); ink();
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); animate(e.target.kids, { opacity: [0, 1], translateY: [34, 0], duration: 800, delay: stagger(75), ease: 'outExpo' }); }), { threshold: .15 });
+  watch = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; watch.unobserve(e.target); reveal(e.target.kids); }), { threshold: .15 });
   document.querySelectorAll('.tools, .project .text, .pics, .log, .contact-grid > div').forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return;
-    el.kids = [...el.children]; el.kids.forEach((k) => { k.style.opacity = 0; }); io.observe(el);
+    el.kids = [...el.children]; el.kids.forEach((k) => { k.style.opacity = 0; }); watch.observe(el);
   });
 }
 
