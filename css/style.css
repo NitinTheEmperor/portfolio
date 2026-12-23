@@ -48,9 +48,9 @@ header.bar { background: var(--paper); transition: background .4s, color .4s; }
 .section { --x: 41%; --y: 85%; --w: 19vw; --r: 3deg; } .rocket { --x: 89.5%; --y: 9%; --w: min(8.8vw, 16.5svh); --r: 9deg; }
 .crop { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; background: linear-gradient(var(--flame) 0 0) 0 0, linear-gradient(var(--flame) 0 0) 100% 0, linear-gradient(var(--flame) 0 0) 0 100%, linear-gradient(var(--flame) 0 0) 100% 100%; background-size: 6px 6px; background-repeat: no-repeat; }
 
-.js .scrap > :is(img, svg) { animation: sway 1.9s steps(4) infinite alternate; } .scrap:nth-child(even) > :is(img, svg) { animation-duration: 2.6s !important; animation-direction: alternate-reverse !important; }
+.js .scrap > img { animation: sway 3.6s cubic-bezier(.45,.05,.55,.95) infinite alternate; } .js .scrap:nth-child(even) > img { animation-duration: 4.4s; animation-direction: alternate-reverse; } .js .scrap:nth-child(3n) > img { animation-duration: 5.1s; animation-delay: -1.7s; }
 .js .rest .scrap > * { animation-play-state: paused !important; }
-@keyframes sway { from { transform: translateY(-3px) rotate(-1.3deg); } to { transform: translateY(3px) rotate(1.3deg); } }
+@keyframes sway { from { transform: translate3d(0,-5px,0) rotate(-1.3deg); } to { transform: translate3d(0,5px,0) rotate(1.3deg); } }
 @media (hover: hover) { .js .scrap:not(.swatch) { cursor: grab; } .js .scrap.badge { cursor: pointer; } .js .scrap:active { cursor: grabbing; } .badge > span { transition: scale .25s; } .badge:hover > span { scale: 1.08; } } .scrap img { user-select: none; -webkit-user-drag: none; }
 
 /* ---------- Story ---------- */
