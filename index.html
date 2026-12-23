@@ -23,7 +23,7 @@
 <link rel="preload" href="vendor/anime.umd.min.js" as="script">
 <link rel="preload" href="js/motion.js" as="script">
 <link rel="stylesheet" href="css/style.css">
-<script>{ const c = document.documentElement.classList; c.add('js', 'wait'); setTimeout(() => c.remove('wait'), 4000); if (!location.hash) history.scrollRestoration = 'manual'; }</script>
+<script>{ const c = document.documentElement.classList; c.add('js', 'wait'); setTimeout(() => c.remove('wait'), 4000); }</script>
 </head>
 <body>
 
@@ -225,7 +225,7 @@
   <footer><span>© <span id="yr"></span> Nitin Rozino Arockia</span><span>Toronto, Canada</span></footer>
 </section>
 
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button">Close</button><img alt=""><p></p></div>
 
 <script src="js/certifications.js" defer></script>
 <script src="js/main.js" defer></script>

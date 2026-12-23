@@ -15,15 +15,19 @@ a { color: inherit; text-decoration: none; } img, canvas { display: block; } img
 h1, h2 { font: 400 clamp(46px, 5vw, 78px)/.95 var(--cond); text-transform: uppercase; }
 
 /* ---------- Top bar ---------- */
-header.bar { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 50px; padding: 8px var(--pad); font-size: 15px; font-weight: 600; background: var(--paper); transition: background .4s, color .4s; }
-.menu header.bar { background: var(--night); color: var(--on-night); }
+header.bar { position: fixed; inset: 0 0 auto; z-index: 40; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 50px; padding: 8px var(--pad); font-size: 15px; font-weight: 600; transition: color .4s; }
+/* Solid at the very top; once you scroll it turns to lightly frosted paper with a soft lower edge */
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); transition: background .4s; }
+.scrolled .bar::before { bottom: -14px; background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-mask: linear-gradient(#000 calc(100% - 18px), transparent); mask: linear-gradient(#000 calc(100% - 18px), transparent); }
+.menu header.bar { color: var(--on-night); } .menu .bar::before { background: var(--night); }
 .bar .name { padding-top: 4px; display: flex; align-items: center; gap: 9px; } .bar .name svg { width: 24px; } .bar nav { display: flex; gap: 26px; }
-.bar nav a, .bar .right a { padding: 6px 0 2px; border-bottom: 1px solid transparent; } .bar nav a:hover { border-color: currentColor; }
-.bar .right { justify-self: end; display: flex; align-items: center; gap: 22px; } .bar .right a { border-color: var(--flame); border-width: 0 0 2px; border-style: solid; }
-.menu-btn { display: none; background: none; border: 0; font-weight: 600; cursor: pointer; min-height: 44px; }
-.sheet { position: fixed; inset: 0; z-index: 39; background: var(--night); color: var(--on-night); padding: 92px var(--pad) 30px; visibility: hidden; transform: translateY(-100%); transition: transform .6s cubic-bezier(.77,0,.18,1), visibility 0s .6s; }
-.menu .sheet { visibility: visible; transform: none; transition: transform .6s cubic-bezier(.77,0,.18,1); } html.menu { overflow: hidden; }
-.sheet a { display: block; font: 400 52px/1 var(--cond); text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid var(--on-night-line); }
+.bar nav a, .bar .right a { padding: 8px 0 2px; border-bottom: 2px solid transparent; transition: border-color .25s, box-shadow .25s; } .bar nav a:is(:hover, [aria-current]) { border-color: currentColor; }
+.bar .right { justify-self: end; display: flex; align-items: center; gap: 22px; } .bar .right a { border-color: var(--flame); } .bar .right a:hover { box-shadow: 0 1.5px var(--flame); }
+.menu-btn { display: none; background: none; border: 0; font-weight: 600; cursor: pointer; min-height: 44px; padding-top: 4px; }
+.sheet { position: fixed; inset: 0; z-index: 39; background: var(--night); color: var(--on-night); padding: 92px var(--pad) 30px; visibility: hidden; overflow-y: auto; overscroll-behavior: contain; transform: translateY(-100%); transition: transform .5s cubic-bezier(.5,0,.1,1), visibility 0s .5s; }
+.menu .sheet { visibility: visible; transform: none; transition: transform .5s cubic-bezier(.2,.8,.2,1); } html.menu { overflow: hidden; }
+.sheet a { display: block; font: 400 52px/1 var(--cond); text-transform: uppercase; padding: 14px 0; border-bottom: 1px solid var(--on-night-line); opacity: 0; translate: 0 18px; transition: opacity .2s, translate .2s; } .sheet a[aria-current] { color: var(--flame); }
+.menu .sheet a { opacity: 1; translate: none; transition: opacity .4s calc(.12s + var(--i) * .05s), translate .5s calc(.12s + var(--i) * .05s) cubic-bezier(.2,.8,.2,1); }
 
 /* ---------- Opening collage ---------- */
 .hero { position: relative; min-height: max(100vh, 620px); min-height: max(100svh, 620px); display: flex; align-items: end; padding: 90px var(--pad) 5svh; overflow: clip; }
@@ -107,9 +111,12 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; } .f { displa
 .h-captcha:has(iframe) { position: relative; width: 303px; height: 78px; margin-bottom: 20px; } .h-captcha iframe { display: block; clip-path: inset(2px round 11px); filter: invert(1); } .h-captcha:has(iframe)::after { content: ""; position: absolute; inset: 1px; border: 1.5px solid var(--on-night-line); border-radius: var(--round); pointer-events: none; }
 /* Captcha puzzle: its inside is locked (and recolouring would spoil the pictures), so only the card turns cream and round, with the page behind it dimmed */
 body > div:has(> div > iframe[src*="hcaptcha"]) { border: 0 !important; border-radius: var(--round) !important; box-shadow: 0 18px 60px rgb(0 0 0 / .5) !important; } body > div > div:has(> iframe[src*="hcaptcha"]) { background: var(--on-night) !important; border-radius: var(--round) !important; } body > div > div:has(> iframe[src*="hcaptcha"]) ~ div path { fill: var(--on-night) !important; stroke: none !important; } body > div > div:has(> iframe[src*="hcaptcha"]) + div { background: var(--night) !important; opacity: .72 !important; }
+.f .why { color: #ff8a55; font-size: 15px; font-weight: 600; margin-top: 6px; } .f [aria-invalid] { border-bottom-color: #ff8a55; } .h-captcha.miss:has(iframe)::after { border-color: #ff8a55; }
 .hp { position: absolute; left: -9999px; } .send { justify-self: start; display: inline-flex; gap: 40px; background: var(--flame); color: var(--night); border: 0; cursor: pointer; font-weight: 650; font-size: 16px; padding: 15px 22px; border-radius: var(--round); transition: gap .3s; } .send:hover { gap: 60px; } .send:disabled { opacity: .5; cursor: wait; } .status { margin-top: 14px; font-weight: 600; min-height: 1.5em; }
 footer { border-top: 1px solid var(--on-night-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding: 16px 0 20px; color: var(--on-night-muted); }
-.lb { position: fixed; inset: 0; z-index: 80; background: rgb(12 11 10 / .94); display: none; align-items: center; justify-content: center; cursor: zoom-out; } .lb.open { display: flex; } .lb img { border-radius: var(--round); width: auto; max-width: 92vw; max-height: 88vh; background: var(--paper); }
+.lb { position: fixed; inset: 0; z-index: 80; background: rgb(12 11 10 / .94); display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; cursor: zoom-out; visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s .25s; } .lb.open { visibility: visible; opacity: 1; transition: opacity .25s; }
+.lb img { border-radius: var(--round); width: auto; max-width: 92vw; max-height: 80vh; background: var(--paper); opacity: 0; scale: .97; transition: opacity .3s, scale .4s cubic-bezier(.2,.8,.2,1); } .lb img.in { opacity: 1; scale: 1; } .lb p { color: var(--on-night); min-height: 1.5em; }
+.lb button { position: absolute; top: 14px; right: var(--pad); min-height: 44px; padding: 0 18px; background: var(--on-night); color: var(--night); border: 0; border-radius: var(--round); font-weight: 600; cursor: pointer; } figure[data-full]:focus-visible { border-radius: var(--round); }
 
 @media (max-width: 900px) {
   .bar nav { display: none; } header.bar { grid-template-columns: 1fr auto; padding-block: 3px; } .menu-btn { display: block; }
