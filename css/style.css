@@ -92,11 +92,11 @@ header.bar { background: var(--paper); transition: background .4s, color .4s; }
 .soon { border-radius: var(--round); aspect-ratio: 16/9; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; border: 1.5px solid var(--edge); } .soon b { font: 400 clamp(44px, 5.4vw, 88px)/1 var(--cond); text-transform: uppercase; } .soon span { font-size: 18px; }
 
 /* Materials: launch smoke, 3D-printed layers, moon surface, cardboard. Added once the page has loaded so they never slow the opening. */
-.tex #our-gpa, .tex #our-gpa > .skin, .tex #our-gpa .tab::before, .tex .folder:nth-child(1) .front { background-image: url(../images/tex-smoke.webp); }
-.tex #forge, .tex #forge > .skin, .tex #forge .tab::before, .tex .folder:nth-child(2) .front { background-image: url(../images/tex-print.webp); }
-.tex #hadfield, .tex #hadfield > .skin, .tex #hadfield .tab::before, .tex .folder:nth-child(3) .front { background-image: url(../images/tex-moon.webp); }
-.tex #autobot, .tex #autobot > .skin, .tex #autobot .tab::before, .tex .folder:nth-child(4) .front { background-image: url(../images/tex-card.webp); }
-.tex .project, .tex .skin, .tex .tab::before { background-size: 800px; } .tex .front { background-size: 560px; }
+.tex #our-gpa, .tex #our-gpa .tab::before, .tex .folder:nth-child(1) .front { background-image: url(../images/tex-smoke.webp); }
+.tex #forge, .tex #forge .tab::before, .tex .folder:nth-child(2) .front { background-image: url(../images/tex-print.webp); }
+.tex #hadfield, .tex #hadfield .tab::before, .tex .folder:nth-child(3) .front { background-image: url(../images/tex-moon.webp); }
+.tex #autobot, .tex #autobot .tab::before, .tex .folder:nth-child(4) .front { background-image: url(../images/tex-card.webp); }
+.tex .project, .tex .tab::before { background-size: 800px; } .tex .front { background-size: 560px; }
 
 /* ---------- Experience, certifications ---------- */
 .label { margin: 0 var(--pad); padding-bottom: 20px; border-bottom: 1px solid var(--ink); } #log { padding-top: 13vh; }
@@ -137,9 +137,3 @@ footer { border-top: 1px solid var(--on-night-line); display: flex; flex-wrap: w
 @media (max-width: 360px) { .tab { --end: 36px; font-size: 13px; } .now { margin-left: 8px; padding-inline: 6px; font-size: 13px; } }
 @media (max-width: 560px) { .bar .name span { display: none; } }
 @media (max-width: 900px) and (max-height: 480px) { .hero { min-height: 100svh; padding: 62px var(--pad) 16px; } .intro { width: 46%; } .intro h1 { font-size: 16.5svh; } .intro .big { font-size: 14px; margin-top: 10px; } .intro .meta { margin-top: 8px; } .collage { height: 100%; left: 48%; } .field { --w: 33cqw; } }
-
-/* ---------- The whole page on a drum (js/motion.js, roll) ---------- */
-.rolls :is(.project, .contact) { isolation: isolate; background: none !important; } .contact { --bg: var(--night); }
-.skin { position: absolute; z-index: -1; inset: -160px 0; background-color: var(--bg); pointer-events: none; } .contact > .skin { bottom: 0; }
-.rolls .film { overflow: visible; clip-path: inset(0 0 -160px); }
-.rolls .film .hill, .rolls .film img { transform-origin: 50% 100%; }

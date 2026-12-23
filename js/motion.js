@@ -8,49 +8,6 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const loaded = (img) => (img.complete && img.naturalWidth ? Promise.resolve(img) : new Promise((ok, no) => { img.onload = () => ok(img); img.onerror = no; }));
 
 
-/* ---------- The page lies on a big drum: it curves up from the bottom, faces you in the middle and rolls away over the top ---------- */
-const drum = { on: false, h: 1, end: 0 }; // sizes are measured once, not for every piece
-// Where a point ends up when it sits y px from the top of the screen: shift, depth and tilt
-function bend(y, scroll = scrollY) {
-  const h = drum.h, r = h * .71, eye = h * 3, s = y - h / 2;
-  const k = !drum.on ? 0 : Math.min(clamp(scroll / (h * (s < 0 ? .3 : .5))), clamp((drum.end - scroll) / (h * .5))); // flat at the very top and bottom of the page
-  const top = 1.26, a = Math.max(-top, Math.min(top, s / r)), over = s - a * r, z = r * (Math.cos(a) - 1);
-  return { shift: (r * Math.sin(a) * eye / (eye - z) + over - s) * k, z: z * k, tilt: -a * 180 / Math.PI * k, eye };
-}
-const lay = (b) => `translateY(${b.shift.toFixed(1)}px) perspective(${b.eye}px) translateZ(${b.z.toFixed(1)}px) rotateX(${b.tilt.toFixed(2)}deg)`;
-function roll() {
-  const find = (q) => [...document.querySelectorAll(q)], from = (el) => { let y = 0, x = 0; for (let e = el; e; e = e.offsetParent) { y += e.offsetTop; x += e.offsetLeft; } return [x, y]; };
-  const pieces = find('.intro h1 > span, .intro .big, .intro .meta, .says, .about h2, .about figure, .about p, .tools, .folders h2, .folder, .project h2, .text > :not(ul), .did li, .skills, .pics > *, .label, .log .item, .contact h2, .contact .small, .contact .f, .h-captcha, .send, footer').map((el) => ({ el }));
-  const sheets = find('.project, .contact').map((el) => { const skin = Object.assign(document.createElement('i'), { className: 'skin' }); el.prepend(skin); return { el, skin, tab: el.querySelector('.tab') }; });
-  const hill = $('film').querySelector('.hill'), figs = find('.film img:not(.hill)'); let ground = 0, queued = false;
-  root.classList.add('rolls'); drum.on = true;
-  const measure = () => {
-    drum.h = innerHeight; drum.end = root.scrollHeight - drum.h;
-    pieces.forEach((p) => { const [x, y] = from(p.el); p.mid = y + p.el.offsetHeight / 2; p.half = p.el.offsetHeight / 2; p.el.style.transformOrigin = `${innerWidth / 2 - x}px 50%`; });
-    sheets.forEach((s) => { s.top = from(s.el)[1]; s.end = s.top + s.el.offsetHeight; });
-    ground = from($('film'))[1] + $('film').offsetHeight; draw();
-  };
-  const draw = () => {
-    queued = false; const y = scrollY, h = drum.h;
-    for (const p of pieces) {
-      const at = p.mid - y, near = at + p.half > -h * .18 && at - p.half < h * 1.18;
-      if (near) p.el.style.transform = lay(bend(at, y));
-      if (near !== p.near) { p.near = near; p.el.style.willChange = near ? 'transform' : ''; }
-    }
-    for (const s of sheets) {
-      // an edge that is off screen stays where it is, so big textures are not repainted for nothing
-      const edge = (v) => (v < -h * .3 || v > h * 1.3 ? 0 : Math.round(bend(v, y).shift)), up = edge(s.top - y), low = s.el.id === 'contact' ? 0 : 160 - edge(s.end - y), cut = `inset(${160 + up}px 0 ${low}px)`;
-      if (cut === s.cut) continue; s.skin.style.clipPath = s.cut = cut; if (s.tab) s.tab.style.transform = `translateY(${up}px)`;
-    }
-    if (ground - y > -h && ground - y < h * 2) { // the hill and its rockets lie back together
-      const tall = h * .5, g = bend(ground - y, y).shift, flat = Math.max(.05, (tall + g - bend(ground - tall - y, y).shift) / tall);
-      [hill, ...figs].forEach((el, i) => { el.style.scale = `1 ${flat.toFixed(4)}`; el.style.translate = i ? `-50% ${(g + h * .04 * (1 - flat)).toFixed(1)}px` : `0 ${g.toFixed(1)}px`; });
-    }
-  };
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  measure(); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', measure); new ResizeObserver(measure).observe(document.body); document.fonts.ready.then(measure);
-}
-
 /* ---------- Opening: everything bursts out of one small photo ---------- */
 async function opening() {
   const box = $('collage'), hero = $('hero'), crop = $('crop'), lead = $('lead');
@@ -72,7 +29,7 @@ async function opening() {
     for (const s of scraps) {
       const back = 1 - s.out, k = s.depth;
       const x = s.dx * back - s.dx * away * .55 * k + sx * k * 13, v = s.dy * back - y * .16 * k + sy * k * 9;
-      s.el.style.transform = `${done ? lay(bend(s.cy + v - y, y)) : ''} translate3d(${x.toFixed(1)}px,${v.toFixed(1)}px,0) scale(${s.size.toFixed(3)}) rotate(${(away * (k - 1) * 9).toFixed(2)}deg)`;
+      s.el.style.transform = `translate3d(${x.toFixed(1)}px,${v.toFixed(1)}px,0) scale(${s.size.toFixed(3)}) rotate(${(away * (k - 1) * 9).toFixed(2)}deg)`;
     }
     if (!done) { // crop marks hug the first photo until it lands
       const r = hero0.el.getBoundingClientRect(), b = box.getBoundingClientRect(), g = 14;
@@ -119,7 +76,7 @@ function film() {
 
 /* ---------- Folders: step inside. The folder's colour grows over the screen, its name becomes the big title ---------- */
 let watch; // reveals blocks as they scroll in (set up in text())
-const reveal = (kids, wait = 0) => kids.length && animate(kids, { opacity: [0, 1], translate: ['0px 34px', '0px 0px'], duration: 800, delay: stagger(75, { start: wait }), ease: 'outExpo' });
+const reveal = (kids, wait = 0) => kids.length && animate(kids, { opacity: [0, 1], translateY: [34, 0], duration: 800, delay: stagger(75, { start: wait }), ease: 'outExpo' });
 function folders() {
   const early = (a) => document.querySelectorAll(`${a.hash} img`).forEach((img) => { img.loading = 'eager'; });
   let busy = false;
@@ -129,15 +86,14 @@ function folders() {
     const cover = Object.assign(document.createElement('div'), { className: 'cover' }), big = Object.assign(document.createElement('b'), { textContent: title.textContent });
     try {
       early(a); a.classList.add('open'); await wait(170);
-      const look = getComputedStyle(project.querySelector('.skin') || project), type = getComputedStyle(title), from = a.querySelector('.front').getBoundingClientRect(), small = name.getBoundingClientRect(), spot = { left: title.offsetLeft, top: title.offsetTop, height: title.offsetHeight }, ox = innerWidth / 2 - title.offsetLeft, oy = spot.height / 2;
-      Object.assign(cover.style, { backgroundColor: look.backgroundColor, backgroundImage: look.backgroundImage, backgroundSize: look.backgroundSize, backgroundPosition: drum.on ? '0 -160px' : '0 0' });
-      Object.assign(big.style, { left: `${spot.left}px`, top: `${spot.top}px`, transformOrigin: `${ox}px 50%`, color: getComputedStyle(project).color, fontSize: type.fontSize, lineHeight: type.lineHeight });
+      const look = getComputedStyle(project), type = getComputedStyle(title), from = a.querySelector('.front').getBoundingClientRect(), small = name.getBoundingClientRect(), home = project.getBoundingClientRect(), spot = title.getBoundingClientRect();
+      Object.assign(cover.style, { backgroundColor: look.backgroundColor, backgroundImage: look.backgroundImage, backgroundSize: look.backgroundSize });
+      Object.assign(big.style, { left: `${spot.left}px`, top: `${spot.top - home.top}px`, color: look.color, fontSize: type.fontSize, lineHeight: type.lineHeight });
       cover.append(big); document.body.append(cover);
       const box = cover.getBoundingClientRect(), k = parseFloat(getComputedStyle(name).fontSize) / parseFloat(type.fontSize), go = { duration: 640, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both' };
-      const x = small.left - spot.left, y = small.top + small.height / 2 - box.top - spot.top - spot.height * k / 2;
-      const goal = Math.min(scrollY + project.getBoundingClientRect().top - 50, root.scrollHeight - innerHeight), rest = bend(50 + spot.top + oy + scrollY + project.getBoundingClientRect().top - 50 - goal, goal);
+      const x = small.left - spot.left, y = small.top + small.height / 2 - box.top - (spot.top - home.top) - spot.height * k / 2;
       name.style.visibility = 'hidden';
-      big.animate([{ transform: `translate(${x - ox * (1 - k)}px,${y - oy * (1 - k)}px) perspective(${rest.eye}px) translateZ(0px) rotateX(0deg) scale(${k})` }, { transform: `translate(0px,${rest.shift}px) perspective(${rest.eye}px) translateZ(${rest.z}px) rotateX(${rest.tilt}deg) scale(1)` }], go);
+      big.animate([{ transform: `translate(${x}px,${y}px) scale(${k})` }, { transform: 'none' }], go);
       await cover.animate([{ clipPath: `inset(${from.top - box.top}px ${box.right - from.right}px ${box.bottom - from.bottom}px ${from.left}px round 12px)` }, { clipPath: 'inset(-24px -24px -24px -24px round 24px)' }], go).finished;
       // The screen is covered: move the page underneath, then let the project settle in
       blocks.forEach((el) => { if (watch) watch.unobserve(el); [...el.children].forEach((c) => { c.style.opacity = 0; }); });
@@ -182,7 +138,7 @@ function tags() {
   document.querySelectorAll('.now').forEach((el) => io.observe(el));
 }
 
-const start = () => [roll, opening, film, text, tags].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
+const start = () => [opening, film, text, tags].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
 folders();
 start();
 }
