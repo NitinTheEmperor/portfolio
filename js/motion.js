@@ -19,11 +19,11 @@ async function opening() {
     scraps.forEach((s) => { s.cx = s.el.offsetLeft + s.el.offsetWidth / 2 + box.offsetLeft; s.cy = s.el.offsetTop + s.el.offsetHeight / 2; s.dx = w / 2 - s.cx; s.dy = h / 2 - s.cy; });
   };
   let mx = 0, my = 0, sx = 0, sy = 0, live = true, done = false;
-  let seen = '';
+  // Draws only while something moves, then sleeps until the next scroll, mouse move, drag or tap
+  let awake = false;
+  const wake = () => { if (!awake && live) { awake = true; requestAnimationFrame(render); } };
   const render = () => {
-    if (!live) return;
-    const key = done && `${scrollY}|${Math.round(sx * 400)}|${Math.round(mx * 400)}|${Math.round(sy * 400)}|${Math.round(my * 400)}|${innerWidth}|${scraps.map((s) => s.px + s.py + s.hop)}`;
-    if (done && key === seen) { requestAnimationFrame(render); return; } seen = key;
+    if (!live) { awake = false; return; }
     sx += (mx - sx) * .07; sy += (my - sy) * .07;
     const y = scrollY, h = innerHeight, away = clamp(y / h);
     for (const s of scraps) {
@@ -33,15 +33,16 @@ async function opening() {
     }
     if (!done) { // crop marks hug the first photo until it lands
       const r = hero0.el.getBoundingClientRect(), b = box.getBoundingClientRect(), g = 14;
-      Object.assign(crop.style, { left: `${r.left - b.left - g}px`, top: `${r.top - b.top - g}px`, width: `${r.width + g * 2}px`, height: `${r.height + g * 2}px` });
+      Object.assign(crop.style, { transform: `translate3d(${r.left - b.left - g}px,${r.top - b.top - g}px,0)`, width: `${r.width + g * 2}px`, height: `${r.height + g * 2}px` });
     }
-    requestAnimationFrame(render);
+    awake = !done || Math.abs(mx - sx) + Math.abs(my - sy) > .0015 || scraps.some((s) => s.hop);
+    if (awake) requestAnimationFrame(render);
   };
   await Promise.race([Promise.allSettled([...box.querySelectorAll('img')].map(loaded)), new Promise((ok) => setTimeout(ok, 1800))]);
-  place(); addEventListener('resize', place);
-  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = .5 - e.clientX / innerWidth; my = .5 - e.clientY / innerHeight; } }, { passive: true });
-  new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; hero.classList.toggle('rest', !live); if (live && !was) requestAnimationFrame(render); }).observe(hero);
-  requestAnimationFrame(render);
+  place(); addEventListener('resize', () => { place(); wake(); }); addEventListener('scroll', wake, { passive: true });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { mx = .5 - e.clientX / innerWidth; my = .5 - e.clientY / innerHeight; wake(); } }, { passive: true });
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; hero.classList.toggle('rest', !live); wake(); }).observe(hero);
+  wake();
   // Stickers: drag them with a mouse, tap them on a phone
   let top = 1;
   scraps.filter((s) => !s.el.classList.contains('swatch')).forEach((s) => {
@@ -49,14 +50,14 @@ async function opening() {
     s.el.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button) return;
       e.preventDefault(); s.el.setPointerCapture(e.pointerId); s.el.style.zIndex = ++top;
-      const x = e.clientX - s.px, y = e.clientY - s.py, move = (m) => { s.px = m.clientX - x; s.py = m.clientY - y; s.dragged ||= Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) > 5; };
+      const x = e.clientX - s.px, y = e.clientY - s.py, move = (m) => { s.px = m.clientX - x; s.py = m.clientY - y; wake(); s.dragged ||= Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) > 5; };
       s.dragged = false;
       s.el.addEventListener('pointermove', move);
       const stop = () => s.el.removeEventListener('pointermove', move);
       s.el.addEventListener('pointerup', stop, { once: true }); s.el.addEventListener('pointercancel', stop, { once: true });
     });
     s.el.addEventListener('click', (e) => { if (s.dragged) e.preventDefault(); // dragging the moonlog sticker should not open it
-      if (e.pointerType && e.pointerType !== 'mouse') animate(s, { hop: [0, 1], duration: 750, ease: 'inOutQuad', onComplete: () => { s.hop = 0; } }); });
+      if (e.pointerType && e.pointerType !== 'mouse') animate(s, { hop: [0, 1], duration: 750, ease: 'inOutQuad', onUpdate: wake, onComplete: () => { s.hop = 0; wake(); } }); });
   });
 
   // Name and intro are already on screen; only the pictures wait
@@ -64,7 +65,7 @@ async function opening() {
   if (!lead.querySelector('.caret')) { tail.append(Object.assign(document.createElement('i'), { className: 'caret' })); lead.replaceChildren(lead.textContent.slice(0, cut), tail); }
   const rest = scraps.filter((s) => s !== hero0);
   ready();
-  if (scrollY > 80) { scraps.forEach((s) => { s.out = s.size = 1; }); done = true; return; } // no show when arriving mid-page
+  if (scrollY > 80) { scraps.forEach((s) => { s.out = s.size = 1; }); done = true; wake(); return; } // no show when arriving mid-page
   createTimeline({ defaults: { ease: 'outExpo' }, onComplete: () => { done = true; animate(crop, { opacity: 0, duration: 400 }); } })
     .add(crop, { opacity: [0, 1], duration: 200 }, 0)
     .add(hero0, { size: [0, .42], duration: 550 }, 60)
@@ -104,7 +105,11 @@ function text() {
   const paras = [...document.querySelectorAll('.about p')], words = [], span = (t) => { const s = Object.assign(document.createElement('span'), { textContent: t }); words.push(s); return s; };
   const wrap = (node) => [...node.childNodes].forEach((c) => (c.nodeType === 3 ? c.replaceWith(...c.textContent.split(/(\s+)/).filter(Boolean).map((t) => (t.trim() ? span(t) : t))) : wrap(c)));
   paras.forEach(wrap);
-  const ink = () => { const t = clamp((innerHeight * .92 - paras[0].getBoundingClientRect().top) / (innerHeight * .6)); words.forEach((w, i) => { w.style.opacity = .16 + .84 * clamp(t * (words.length + 6) - i, 0, 1); }); };
+  const shade = []; let inked = -1;
+  const ink = () => {
+    const t = clamp((innerHeight * .92 - paras[0].getBoundingClientRect().top) / (innerHeight * .6)); if (t === inked) return; inked = t;
+    words.forEach((w, i) => { const o = (.16 + .84 * clamp(t * (words.length + 6) - i)).toFixed(2); if (o !== shade[i]) w.style.opacity = shade[i] = o; }); // touch only the words that change
+  };
   addEventListener('scroll', ink, { passive: true }); addEventListener('resize', ink); ink();
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); animate(e.target.kids, { opacity: [0, 1], translateY: [34, 0], duration: 800, delay: stagger(75), ease: 'outExpo' }); }), { threshold: .15 });
   document.querySelectorAll('.tools, .project .text, .pics, .log, .contact-grid > div').forEach((el) => {
@@ -113,7 +118,13 @@ function text() {
   });
 }
 
-const start = () => [opening, film, text].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
+/* ---------- "Active now" tags only wobble while you can see them ---------- */
+function tags() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('rest', !e.isIntersecting)));
+  document.querySelectorAll('.now').forEach((el) => io.observe(el));
+}
+
+const start = () => [opening, film, text, tags].forEach((run) => Promise.resolve().then(run).catch((err) => { console.warn('Animation skipped:', err); root.classList.remove('wait'); }));
 folders();
 start();
 }

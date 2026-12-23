@@ -78,6 +78,13 @@
   try { const old = JSON.parse(sessionStorage.getItem('request')); if (old) { drafted = old.drafted; boxes.forEach((b, i) => { b.value = old.v[i]; }); } } catch {}
   f.addEventListener('input', e => { if (boxes.includes(e.target)) { keep(); if (e.target.hasAttribute('aria-invalid')) check(e.target); } });
 
+  // The captcha loads when someone heads for the form, so it never slows the opening
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; near.disconnect(); cap.classList.add('soon');
+    document.body.append(Object.assign(document.createElement('script'), { src: 'https://web3forms.com/client/script.js', async: true, onerror: () => cap.classList.remove('soon') }));
+  }, { rootMargin: '1600px 0px' });
+  near.observe(f);
+
   // Say what is missing under the exact box
   f.noValidate = true;
   const asks = { n: 'Please add your name.', e: 'Please add your email so I can reply.', c: 'Please add your company or school.', r: 'Please add your role.' };
